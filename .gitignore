@@ -1,0 +1,21 @@
+# secrets and local config (NEVER commit API keys)
+config/config.json
+.env
+*.key
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# large or duplicate artefacts
+*.bak
+Results.zip
+demo_tbox_plus_stored.ttl

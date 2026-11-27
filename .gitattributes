@@ -1,0 +1,4 @@
+# keep scripts runnable on every OS: cmd.exe needs CRLF in .bat files, bash needs LF in .sh files
+*.bat text eol=crlf
+*.sh  text eol=lf
+*.py  text eol=lf
