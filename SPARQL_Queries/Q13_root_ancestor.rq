@@ -1,0 +1,15 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ13  What foundation model is DeepSeek-R1-Distill-Qwen-7B ultimately built from, and what family/license is that root?
+# Techniques: multi-hop; combines inferred descendsFrom with inferred FoundationModel
+SELECT ?rootId ?family ?rootLicense ?commercialUse WHERE {
+  model:deepseek-ai__DeepSeek-R1-Distill-Qwen-7B ml:descendsFrom ?root .
+  ?root a ml:FoundationModel ; ml:modelId ?rootId ; ml:belongsToFamily/rdfs:label ?family ; ml:hasLicense ?l .
+  ?l ml:licenseId ?rootLicense ; ml:commercialUse ?commercialUse .
+}

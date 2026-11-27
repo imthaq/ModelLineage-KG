@@ -1,0 +1,15 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M06 - up-then-down traversal: the root(s) of a model and every other model with the same root.
+CONSTRUCT { ?m ml:descendsFrom ?root . ?root rdf:type ml:FoundationModel . ?r ml:descendsFrom ?root . ?r ml:generation ?g }
+WHERE {
+  VALUES ?m { __MODEL__ }
+  ?m ml:descendsFrom ?root . ?root rdf:type ml:FoundationModel .
+  OPTIONAL { ?r ml:descendsFrom ?root . ?r ml:generation ?g . FILTER (?r != ?m) }
+}

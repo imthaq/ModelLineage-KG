@@ -1,0 +1,5 @@
+﻿model_id,relation,base_models_in_kg,why_flagged,hub_page,hub_says (base model),decision (keep / fix / drop)
+ThanatosDi/Llama-3-Taiwan-8B-Instruct-128k-GGUF,quantized,meta-llama/Meta-Llama-3-70B,size: child ['8'] vs bases ['70'],https://huggingface.co/ThanatosDi/Llama-3-Taiwan-8B-Instruct-128k-GGUF,,
+casperhansen/llama-3.3-70b-instruct-awq,quantized,meta-llama/Llama-3.1-70B,version: child ['3.3'] vs bases ['3.1'],https://huggingface.co/casperhansen/llama-3.3-70b-instruct-awq,,
+roleplaiapp/Llama-3.3-70B-Instruct-Q4_K_M-GGUF,quantized,meta-llama/Llama-3.1-70B,version: child ['3.3'] vs bases ['3.1'],https://huggingface.co/roleplaiapp/Llama-3.3-70B-Instruct-Q4_K_M-GGUF,,
+dhirajpatra/Llama-3.1-1B-Instruct-Mental-Health-Classification,finetune,meta-llama/Llama-3.2-1B,version: child ['3.1'] vs bases ['3.2'],https://huggingface.co/dhirajpatra/Llama-3.1-1B-Instruct-Mental-Health-Classification,,

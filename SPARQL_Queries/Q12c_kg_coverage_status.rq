@@ -1,0 +1,13 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ12  Three-way answer for the advisor: a model that is not in the KG is reported as "not in KG (unknown)", never as "does not exist" and never invented.
+SELECT ?modelId ?status WHERE {
+  VALUES ?modelId { "meta-llama/Llama-3-70B-Super-Instruct" "meta-llama/Llama-3.1-8B" }
+  BIND (IF(EXISTS { ?m ml:modelId ?modelId }, "in KG", "not in KG (unknown; check the Hub, do not guess)") AS ?status)
+} ORDER BY ?modelId

@@ -1,0 +1,16 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# Iteration 2 / run on kg_full.ttl + kg_predicted.ttl: top-ranked PREDICTED base for each held-out model, and whether the stored graph confirms it.
+# Predictions are hypotheses (ml:Predicted); confirmedByStoredLink compares them with the explicit derivedFrom facts.
+SELECT ?modelId ?predictedBaseId ?score ?confirmedByStoredLink WHERE {
+  ?p a ml:LinkPrediction ; ml:predictionFor ?m ; ml:predictedBase ?b ; ml:predictionRank 1 ; ml:predictionScore ?score ;
+     ml:confirmedByStoredLink ?confirmedByStoredLink ; ml:hasFactType ml:Predicted .
+  ?m ml:modelId ?modelId . ?b ml:modelId ?predictedBaseId .
+} ORDER BY DESC(?score)

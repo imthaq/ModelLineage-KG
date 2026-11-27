@@ -1,0 +1,15 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ6  Which models declare a more permissive license (MIT / Apache-2.0) than an ancestor, and which ancestor is the root cause?
+# Techniques: inference-dependent (rules R4a + R4c), FILTER, multi-hop. One row per root-cause ancestor (pass-through ancestors are not repeated).
+SELECT ?modelId ?declared ?ancestorId ?ancestorLicense WHERE {
+  ?m ml:primaryRestriction ?a ; ml:modelId ?modelId ; ml:hasLicense/ml:licenseId ?declared .
+  ?a ml:modelId ?ancestorId ; ml:hasLicense/ml:licenseId ?ancestorLicense .
+  FILTER (?declared IN ("mit","apache-2.0"))
+} ORDER BY ?modelId ?ancestorId

@@ -1,0 +1,14 @@
+raw_license,license_id,label,tier,commercial_use
+apache-2.0,apache-2.0,Apache License 2.0,PermissiveTier,allowed
+mit,mit,MIT License,PermissiveTier,allowed
+llama2,llama2,Llama 2 Community License,ConditionalTier,conditional (acceptable use policy; special terms above 700M MAU)
+llama3,llama3,Meta Llama 3 Community License,ConditionalTier,conditional (acceptable use policy; special terms above 700M MAU)
+llama3.1,llama3.1,Llama 3.1 Community License,ConditionalTier,conditional (acceptable use policy; special terms above 700M MAU)
+llama3.2,llama3.2,Llama 3.2 Community License,ConditionalTier,conditional (acceptable use policy; special terms above 700M MAU)
+llama3.3,llama3.3,Llama 3.3 Community License,ConditionalTier,conditional (acceptable use policy; special terms above 700M MAU)
+gemma,gemma,Gemma Terms of Use,ConditionalTier,conditional (prohibited use policy applies)
+other:qwen,qwen,Qwen License,ConditionalTier,conditional (special terms above 100M MAU)
+other:qwen-research,qwen-research,Qwen Research License,NonCommercialTier,prohibited (research use only)
+other:nvidia-open-model-license,nvidia-open-model-license,NVIDIA Open Model License,ConditionalTier,conditional (license terms apply)
+other:health-ai-developer-foundations,hai-def,Health AI Developer Foundations Terms,ConditionalTier,conditional (terms of use apply)
+cc-by-nc-4.0,cc-by-nc-4.0,Creative Commons BY-NC 4.0,NonCommercialTier,prohibited (non-commercial use only)

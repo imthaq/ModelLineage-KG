@@ -1,0 +1,13 @@
+# CQ8  Which derived Qwen-family text-generation models are permissive all the way up their lineage (effective tier 1, every license stated)?
+# Techniques: FILTER on inferred generation; inferred belongsToFamily (property chain) and effectiveTier (rule R4b); sequence path.
+SELECT ?modelId ?license ?generation WHERE {
+  ?m ml:belongsToFamily family:Qwen ;
+     ml:effectiveTier ml:PermissiveTier ;
+     ml:generation ?generation ;
+     ml:supportsTask task:text-generation ;
+     ml:modelId ?modelId ;
+     ml:hasLicense/ml:licenseId ?license .
+  FILTER (?generation >= 1)
+  FILTER NOT EXISTS { ?m ml:hasLicense/ml:hasTier ml:UnknownTier }      # permissive means stated permissive licenses, not a missing license
+  FILTER NOT EXISTS { ?m ml:unknownLicenseAncestor ?u }                 # (rule R8)
+} ORDER BY ?generation ?modelId

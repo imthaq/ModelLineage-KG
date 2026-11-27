@@ -1,0 +1,16 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M03 - multi-hop downwards: all models that descend (directly or through intermediates) from the MODEL placeholder,
+# with task and license.  the FILTERS placeholder is replaced by optional FILTER lines built from the question (task, license).
+CONSTRUCT { ?d ml:descendsFrom ?m . ?d ml:supportsTask ?t . ?d ml:hasLicense ?l . ?d ml:derivedFrom ?p }
+WHERE {
+  VALUES ?m { __MODEL__ }
+  ?d ml:descendsFrom ?m . ?d ml:supportsTask ?t . ?d ml:hasLicense ?l . OPTIONAL { ?d ml:derivedFrom ?p }
+  __FILTERS__
+}

@@ -1,0 +1,15 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M12 - one model versus its direct parent(s): does the child declare a stricter or more permissive license?
+CONSTRUCT { ?m ml:derivedFrom ?p . ?m ml:hasLicense ?l . ?p ml:hasLicense ?pl . ?l ml:hasTier ?lt . ?pl ml:hasTier ?pt . ?l ml:commercialUse ?cu }
+WHERE {
+  VALUES ?m { __MODEL__ }
+  ?m ml:derivedFrom ?p ; ml:hasLicense ?l . ?p ml:hasLicense ?pl .
+  ?l ml:hasTier ?lt ; ml:commercialUse ?cu . ?pl ml:hasTier ?pt .
+}

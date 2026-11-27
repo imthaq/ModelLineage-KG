@@ -1,0 +1,17 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M07 - models whose declared license is more permissive than a restricting ancestor (rules R4a + R4c).
+# the FILTERS placeholder restricts to descendants of a given model and/or to MIT / Apache-2.0 declarations.
+CONSTRUCT { ?d ml:primaryRestriction ?a . ?d ml:hasLicense ?l . ?a ml:hasLicense ?al . ?al ml:hasTier ?at . ?d ml:descendsFrom ?root }
+WHERE {
+  ?d ml:primaryRestriction ?a . ?d ml:hasLicense ?l . ?l ml:licenseId ?lid .
+  ?a ml:hasLicense ?al . ?al ml:hasTier ?at .
+  OPTIONAL { ?d ml:descendsFrom ?root . __ROOT_MATCH__ }
+  __FILTERS__
+}

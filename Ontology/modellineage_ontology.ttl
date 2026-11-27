@@ -1,0 +1,112 @@
+@prefix ml:   <http://modellineage.example.org/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<http://modellineage.example.org/ontology> a owl:Ontology ;
+    dct:title "ModelLineage-KG Ontology" ;
+    rdfs:comment "T-Box for Hugging Face model lineage, licensing and task suitability (AI-3001 Iteration 1)." ;
+    owl:versionInfo "1.1-iteration1-revised" .
+
+##############  CLASSES (17)  ##############
+ml:Model a owl:Class ; rdfs:label "Model" ;
+    rdfs:comment "A model repository on the Hugging Face Hub." .
+ml:FoundationModel a owl:Class ; rdfs:subClassOf ml:Model ; rdfs:label "Foundation model" ;
+    rdfs:comment "A model with no recorded base model (lineage root). Derived by closed-world rule R5, not by OWL." ;
+    owl:disjointWith ml:DerivedModel .
+ml:DerivedModel a owl:Class ; rdfs:subClassOf ml:Model ; rdfs:label "Derived model" ;
+    rdfs:comment "A model that has at least one base model. Defined class: anything with a derivedFrom link is classified here by the reasoner." ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( ml:Model [ a owl:Restriction ; owl:onProperty ml:derivedFrom ; owl:someValuesFrom ml:Model ] ) ] .
+ml:FineTunedModel a owl:Class ; rdfs:subClassOf ml:DerivedModel ; rdfs:label "Fine-tuned model" .
+ml:QuantizedModel a owl:Class ; rdfs:subClassOf ml:DerivedModel ; rdfs:label "Quantized model" .
+ml:AdapterModel   a owl:Class ; rdfs:subClassOf ml:DerivedModel ; rdfs:label "Adapter model" .
+ml:MergedModel    a owl:Class ; rdfs:subClassOf ml:DerivedModel ; rdfs:label "Merged model" .
+ml:ModelFamily a owl:Class ; rdfs:label "Model family" ; rdfs:comment "Llama, Mistral, Qwen, Gemma." .
+ml:License a owl:Class ; rdfs:label "License" ; rdfs:comment "A normalised license identifier (e.g. apache-2.0, llama3.1)." .
+ml:LicenseTier a owl:Class ; rdfs:label "License tier" ; rdfs:comment "Restrictiveness tier used for license propagation (1 permissive, 2 conditional, 3 non-commercial; 0 = license not stated, which never counts as a restriction but is flagged by rule R8)." .
+ml:Task a owl:Class ; rdfs:label "Task" ; rdfs:comment "Hub pipeline_tag, e.g. text-generation." .
+ml:Dataset a owl:Class ; rdfs:label "Dataset" ; rdfs:comment "A training dataset referenced from a model card." .
+ml:Language a owl:Class ; rdfs:label "Language" .
+ml:Author a owl:Class ; rdfs:label "Author" ; rdfs:comment "User or organisation owning a model repository." .
+ml:SourceRecord a owl:Class ; rdfs:label "Source record" ; rdfs:comment "Evidence: the Hub page / model card a fact was taken from." .
+ml:BaseLink a owl:Class ; rdfs:label "Base link" ;
+    rdfs:comment "Evidence node for ONE derivedFrom edge: records where the link comes from (ml:baseLinkSource). Edge-level provenance." .
+ml:FactType a owl:Class ; rdfs:label "Fact type" ; rdfs:comment "Provenance label: Stored, Inferred or LLM-generated." .
+
+##############  OBJECT PROPERTIES (20)  ##############
+ml:derivedFrom a owl:ObjectProperty ; rdfs:label "derived from" ;
+    rdfs:comment "Direct base model (Hub base_model metadata). Stored." ;
+    rdfs:domain ml:Model ; rdfs:range ml:Model ;
+    rdfs:subPropertyOf ml:descendsFrom ; owl:inverseOf ml:hasDerivedModel .
+ml:hasDerivedModel a owl:ObjectProperty ; rdfs:label "has derived model" ; rdfs:domain ml:Model ; rdfs:range ml:Model .
+ml:descendsFrom a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "descends from" ;
+    rdfs:comment "Any ancestor, direct or indirect. Inferred (transitive closure of derivedFrom)." ;
+    rdfs:domain ml:Model ; rdfs:range ml:Model ; owl:inverseOf ml:ancestorOf .
+ml:ancestorOf a owl:ObjectProperty ; rdfs:label "ancestor of" ; rdfs:domain ml:Model ; rdfs:range ml:Model .
+ml:hasLicense a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "has license" ;
+    rdfs:domain ml:Model ; rdfs:range ml:License .
+ml:hasTier a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "has tier" ;
+    rdfs:domain ml:License ; rdfs:range ml:LicenseTier .
+ml:belongsToFamily a owl:ObjectProperty ; rdfs:label "belongs to family" ;
+    rdfs:comment "Stored only for lineage roots; inherited by descendants through property chain." ;
+    rdfs:domain ml:Model ; rdfs:range ml:ModelFamily ;
+    owl:propertyChainAxiom ( ml:derivedFrom ml:belongsToFamily ) .
+ml:primaryFamily a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "primary family" ;
+    rdfs:comment "Exactly one family per model, computed by rule R7: the single named family (Llama, Mistral, Qwen, Gemma) among the families a model belongsTo; family:Mixed if several named families are involved (e.g. a merge of a Llama and a Qwen model); family:Other if none. belongsToFamily stays multi-valued; use primaryFamily when counting models per family." ;
+    rdfs:domain ml:Model ; rdfs:range ml:ModelFamily .
+ml:supportsTask a owl:ObjectProperty ; rdfs:label "supports task" ; rdfs:domain ml:Model ; rdfs:range ml:Task .
+ml:trainedOn a owl:ObjectProperty ; rdfs:label "trained on" ; rdfs:domain ml:Model ; rdfs:range ml:Dataset .
+ml:indirectlyTrainedOn a owl:ObjectProperty ; rdfs:label "indirectly trained on" ;
+    rdfs:comment "Dataset used by an ancestor. Inferred via property chain descendsFrom o trainedOn." ;
+    rdfs:domain ml:Model ; rdfs:range ml:Dataset ;
+    owl:propertyChainAxiom ( ml:descendsFrom ml:trainedOn ) .
+ml:supportsLanguage a owl:ObjectProperty ; rdfs:label "supports language" ; rdfs:domain ml:Model ; rdfs:range ml:Language .
+ml:createdBy a owl:ObjectProperty ; rdfs:label "created by" ; rdfs:domain ml:Model ; rdfs:range ml:Author .
+ml:hasSource a owl:ObjectProperty ; rdfs:label "has source" ; rdfs:domain ml:Model ; rdfs:range ml:SourceRecord .
+ml:potentiallyRestrictedBy a owl:ObjectProperty ; rdfs:label "potentially restricted by" ;
+    rdfs:comment "Inferred by rule R4a: an ancestor's license TIER is strictly higher than the model's own declared tier. A same-tier license change (e.g. Apache -> MIT) is not flagged (see Q16). A model whose own license is not stated is flagged only by ancestors of tier 2 or 3. An ancestor with an unknown license never causes a flag (see rule R8). Advisory only, not legal advice." ;
+    rdfs:domain ml:Model ; rdfs:range ml:Model .
+ml:unknownLicenseAncestor a owl:ObjectProperty ; rdfs:label "has ancestor with unknown license" ;
+    rdfs:comment "Inferred by rule R8: an ancestor has no stated license (UnknownTier). The advisor must say that the license chain could not be confirmed." ;
+    rdfs:domain ml:Model ; rdfs:range ml:Model .
+ml:restrictionLicense a owl:ObjectProperty ; rdfs:label "restriction license" ;
+    rdfs:comment "The ancestor license causing the potential restriction (rule R4)." ;
+    rdfs:domain ml:Model ; rdfs:range ml:License .
+ml:effectiveTier a owl:ObjectProperty ; rdfs:label "effective tier" ;
+    rdfs:comment "Strictest tier across the model and all its ancestors (rule R4)." ;
+    rdfs:domain ml:Model ; rdfs:range ml:LicenseTier .
+ml:hasBaseLink a owl:ObjectProperty ; rdfs:label "has base link" ;
+    rdfs:comment "Links a model to the evidence node of one of its derivedFrom edges." ; rdfs:domain ml:Model ; rdfs:range ml:BaseLink .
+ml:linkTarget a owl:ObjectProperty ; rdfs:label "link target" ;
+    rdfs:comment "The base model that the BaseLink node points to." ; rdfs:domain ml:BaseLink ; rdfs:range ml:Model .
+ml:primaryRestriction a owl:ObjectProperty ; rdfs:label "primary restriction" ;
+    rdfs:comment "Rule R4c: the root-cause restricting ancestor, i.e. a restricting ancestor that has no restricting ancestor of its own (the license that started the restriction). Advisory only." ;
+    rdfs:domain ml:Model ; rdfs:range ml:Model ; rdfs:subPropertyOf ml:potentiallyRestrictedBy .
+ml:hasFactType a owl:ObjectProperty ; rdfs:label "has fact type" ; rdfs:range ml:FactType .
+
+##############  DATATYPE PROPERTIES (10)  ##############
+ml:modelId a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ml:Model ; rdfs:range xsd:string ; rdfs:label "Hub model id" .
+ml:hubUrl a owl:DatatypeProperty ; rdfs:domain owl:Thing ; rdfs:range xsd:anyURI ; rdfs:label "Hub URL" .
+ml:licenseId a owl:DatatypeProperty ; rdfs:domain ml:License ; rdfs:range xsd:string ; rdfs:label "normalised license id" .
+ml:rawLicense a owl:DatatypeProperty ; rdfs:domain ml:License ; rdfs:range xsd:string ; rdfs:label "raw license string(s) seen in metadata" .
+ml:tierRank a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain ml:LicenseTier ; rdfs:range xsd:integer ; rdfs:label "tier rank" .
+ml:commercialUse a owl:DatatypeProperty ; rdfs:domain ml:License ; rdfs:range xsd:string ; rdfs:label "commercial use summary (advisory)" .
+ml:generation a owl:DatatypeProperty ; rdfs:domain ml:Model ; rdfs:range xsd:integer ; rdfs:label "generation (length of longest chain to a root)" ;
+    rdfs:comment "Inferred. 0 for roots." .
+ml:verificationStatus a owl:DatatypeProperty ; rdfs:domain ml:Model ; rdfs:range xsd:string ; rdfs:label "verification status" ;
+    rdfs:comment "seed-unverified until checked against the live Hub page; gold-verified afterwards." .
+ml:baseLinkSource a owl:DatatypeProperty ; rdfs:label "base link source" ;
+    rdfs:comment "hub-metadata (base shown in the Hub model tree), card-text (only in model card / paper) or unverified." ; rdfs:domain ml:BaseLink ; rdfs:range xsd:string .
+ml:languageCode a owl:DatatypeProperty ; rdfs:domain ml:Language ; rdfs:range xsd:string ; rdfs:label "language code" .
+
+##############  INDIVIDUALS THAT ARE PART OF THE SCHEMA  ##############
+ml:Stored       a ml:FactType ; rdfs:label "Stored" ; rdfs:comment "Asserted directly from Hub metadata." .
+ml:Inferred     a ml:FactType ; rdfs:label "Inferred" ; rdfs:comment "Derived by an OWL rule or SPARQL rule over stored facts." .
+ml:LLMGenerated a ml:FactType ; rdfs:label "LLM-generated" ; rdfs:comment "Free text written by the LLM layer (Iteration 2+)." .
+ml:UnknownTier a ml:LicenseTier ; rdfs:label "Unknown (license not stated)" ; ml:tierRank 0 .
+ml:PermissiveTier  a ml:LicenseTier ; rdfs:label "Permissive (tier 1)" ; ml:tierRank 1 .
+ml:ConditionalTier a ml:LicenseTier ; rdfs:label "Conditional / community-custom (tier 2)" ; ml:tierRank 2 .
+ml:NonCommercialTier a ml:LicenseTier ; rdfs:label "Non-commercial (tier 3)" ; ml:tierRank 3 .

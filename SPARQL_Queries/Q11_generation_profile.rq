@@ -1,0 +1,13 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ11  How deep are the lineage chains in each family (models per generation)?
+# Techniques: aggregation, GROUP BY on an inferred datatype property (generation)
+SELECT ?family ?generation (COUNT(?m) AS ?models) WHERE {
+  ?m ml:belongsToFamily/rdfs:label ?family ; ml:generation ?generation .
+} GROUP BY ?family ?generation ORDER BY ?family ?generation

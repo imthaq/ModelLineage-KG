@@ -1,0 +1,18 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# Supporting query for CQ6 (not a separate CQ): every direct derivedFrom edge where the child's license differs from its parent's,
+# with the direction of the tier change. Same-tier changes (e.g. Apache-2.0 -> MIT) are NOT flagged by rule R4a; this makes them visible.
+SELECT ?modelId ?license ?parentId ?parentLicense ?change WHERE {
+  ?m ml:derivedFrom ?p ; ml:modelId ?modelId ; ml:hasLicense ?l .
+  ?p ml:modelId ?parentId ; ml:hasLicense ?pl .
+  FILTER (?l != ?pl)
+  ?l ml:licenseId ?license ; ml:hasTier/ml:tierRank ?r1 .
+  ?pl ml:licenseId ?parentLicense ; ml:hasTier/ml:tierRank ?r2 .
+  BIND (IF(?r1 = 0 || ?r2 = 0, "license not stated on one side", IF(?r1 > ?r2, "stricter than parent", IF(?r1 < ?r2, "more permissive than parent", "same tier"))) AS ?change)
+} ORDER BY ?change ?modelId

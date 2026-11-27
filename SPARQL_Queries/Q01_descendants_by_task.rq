@@ -1,0 +1,20 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ1  Which models derive (directly or via intermediates) from Mistral-7B-v0.1 and are designed for a task other than text generation (e.g. embeddings)?
+# Techniques: property path (derivedFrom+), FILTER on task, multi-hop traversal over STORED links only. (Task filter now discriminates: the old
+# text-generation filter kept ~90% of all models.) A derived model always has a relation class (build_kg defaults to FineTunedModel).
+SELECT ?modelId ?task ?relation ?license WHERE {
+  ?m ml:derivedFrom+ model:mistralai__Mistral-7B-v0.1 ;
+     ml:modelId ?modelId ; ml:supportsTask ?t ;
+     ml:hasLicense/ml:licenseId ?license ; a ?rc .
+  ?t rdfs:label ?task .
+  FILTER (?t != task:text-generation)
+  FILTER (?rc IN (ml:FineTunedModel, ml:QuantizedModel, ml:AdapterModel, ml:MergedModel))
+  BIND (STRAFTER(STR(?rc), "#") AS ?relation)
+} ORDER BY ?modelId

@@ -1,0 +1,20 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M02 - multi-hop: every ancestor (inferred descendsFrom), the explicit derivedFrom edges along the way,
+# the evidence level of each base link and the ancestors' licenses.
+CONSTRUCT {
+  ?m ml:descendsFrom ?a . ?a ml:generation ?g . ?a ml:hasLicense ?al . ?al ml:hasTier ?at . ?al ml:commercialUse ?acu .
+  ?x ml:derivedFrom ?y . ?x ml:hasBaseLink ?bl . ?bl ml:linkTarget ?y . ?bl ml:baseLinkSource ?src .
+  ?a rdf:type ?rc . ?a ml:belongsToFamily ?fam .
+} WHERE {
+  { VALUES ?m { __MODEL__ } ?m ml:descendsFrom ?a . ?a ml:generation ?g . ?a ml:hasLicense ?al . ?al ml:hasTier ?at ; ml:commercialUse ?acu }
+  UNION { VALUES ?m { __MODEL__ } ?m ml:descendsFrom ?a . ?a rdf:type ?rc . FILTER (?rc = ml:FoundationModel) OPTIONAL { ?a ml:belongsToFamily ?fam } }
+  UNION { { VALUES ?x { __MODEL__ } } UNION { VALUES ?m { __MODEL__ } ?m ml:descendsFrom ?x }
+          ?x ml:derivedFrom ?y . ?x ml:hasBaseLink ?bl . ?bl ml:linkTarget ?y ; ml:baseLinkSource ?src }
+}

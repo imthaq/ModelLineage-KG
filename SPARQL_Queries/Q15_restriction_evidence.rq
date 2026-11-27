@@ -1,0 +1,15 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ15  Which license-restriction conclusions rest on a direct base link that is NOT recorded in Hub metadata?
+# Techniques: inference-dependent (R4a) joined with edge-level provenance (BaseLink evidence nodes), GROUP BY-free join, ORDER BY.
+SELECT DISTINCT ?modelId ?directBaseId ?evidence WHERE {
+  ?m ml:potentiallyRestrictedBy ?x ; ml:modelId ?modelId ; ml:hasBaseLink ?l .
+  ?l ml:linkTarget ?p ; ml:baseLinkSource ?evidence .
+  ?p ml:modelId ?directBaseId .
+} ORDER BY ?evidence ?modelId

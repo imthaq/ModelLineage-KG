@@ -1,0 +1,11 @@
+# R4b  Effective tier = strictest tier among the model itself and all its ancestors.
+PREFIX ml: <http://modellineage.example.org/ontology#>
+CONSTRUCT { ?m ml:effectiveTier ?t }
+WHERE {
+  { SELECT ?m (MAX(?r) AS ?mx) WHERE {
+      { ?m a ml:Model . ?m ml:hasLicense/ml:hasTier/ml:tierRank ?r }
+      UNION
+      { ?m ml:descendsFrom ?a . ?a ml:hasLicense/ml:hasTier/ml:tierRank ?r }
+    } GROUP BY ?m }
+  ?t ml:tierRank ?mx .
+}

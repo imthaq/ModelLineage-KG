@@ -1,0 +1,12 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M10 - aggregation: foundation models with the most descendants.
+SELECT ?rootId ?family (COUNT(DISTINCT ?d) AS ?descendants) WHERE {
+  ?d ml:descendsFrom ?root . ?root rdf:type ml:FoundationModel ; ml:modelId ?rootId ; ml:belongsToFamily/rdfs:label ?family .
+} GROUP BY ?rootId ?family HAVING (COUNT(DISTINCT ?d) >= 4) ORDER BY DESC(?descendants) ?rootId

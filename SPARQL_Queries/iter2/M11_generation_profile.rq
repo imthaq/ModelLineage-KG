@@ -1,0 +1,12 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M11 - aggregation: number of models per generation (0 = foundation model) in each family.
+SELECT ?family ?generation (COUNT(?m) AS ?models) WHERE {
+  ?m ml:primaryFamily/rdfs:label ?family ; ml:generation ?generation .
+} GROUP BY ?family ?generation ORDER BY ?family ?generation

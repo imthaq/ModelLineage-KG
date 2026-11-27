@@ -1,0 +1,14 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# Extra (data quality, not a competency question)
+SELECT ?modelId WHERE {
+  ?m ml:belongsToFamily family:Gemma ; ml:modelId ?modelId .
+  OPTIONAL { ?m ml:supportsLanguage ?l }
+  FILTER (!BOUND(?l))
+} ORDER BY ?modelId

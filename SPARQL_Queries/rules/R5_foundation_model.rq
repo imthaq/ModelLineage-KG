@@ -1,0 +1,4 @@
+# R5  Closed-world rule: a model with no derivedFrom link is a lineage root (FoundationModel).
+PREFIX ml: <http://modellineage.example.org/ontology#>
+CONSTRUCT { ?m a ml:FoundationModel }
+WHERE { ?m a ml:Model . FILTER NOT EXISTS { ?m ml:derivedFrom ?any } }

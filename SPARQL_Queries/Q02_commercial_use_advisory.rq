@@ -1,0 +1,18 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ2  Which license applies to DeepSeek-R1-Distill-Llama-70B and is commercial use potentially restricted by an ancestor license? Which ancestor is the ROOT CAUSE?
+# Techniques: inference-dependent (rules R4a, R4b, R4c), multi-hop, OPTIONAL. ?role separates the root-cause ancestor from pass-through ancestors
+# (a pass-through ancestor, e.g. Llama-3.3-70B-Instruct, only inherits the terms of the root cause Llama-3.1-70B).
+SELECT ?modelId ?declaredLicense ?effectiveTier ?ancestorId ?ancestorLicense ?ancestorCommercialUse ?role WHERE {
+  VALUES ?m { model:deepseek-ai__DeepSeek-R1-Distill-Llama-70B }
+  ?m ml:modelId ?modelId ; ml:hasLicense/ml:licenseId ?declaredLicense ; ml:effectiveTier/rdfs:label ?effectiveTier .
+  OPTIONAL { ?m ml:potentiallyRestrictedBy ?a . ?a ml:modelId ?ancestorId ; ml:hasLicense ?al .
+             ?al ml:licenseId ?ancestorLicense ; ml:commercialUse ?ancestorCommercialUse .
+             BIND (IF(EXISTS { ?m ml:primaryRestriction ?a }, "root cause", "pass-through") AS ?role) }
+} ORDER BY ?ancestorId

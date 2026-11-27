@@ -1,0 +1,32 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix ml:  <http://modellineage.example.org/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Integrity constraints for the STORED graph (run: Code/validate_shacl.py)
+ml:ModelShape a sh:NodeShape ; sh:targetClass ml:Model ;
+    sh:property [ sh:path ml:modelId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "Every model needs exactly one Hub model id." ] ;
+    sh:property [ sh:path ml:hasLicense ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ml:License ; sh:message "Every model needs exactly one license." ] ;
+    sh:property [ sh:path ml:hasSource ; sh:minCount 1 ; sh:class ml:SourceRecord ; sh:message "Every model needs evidence (a source record)." ] ;
+    sh:property [ sh:path ml:supportsTask ; sh:minCount 1 ; sh:class ml:Task ; sh:message "Every model needs a task." ] ;
+    sh:property [ sh:path ml:derivedFrom ; sh:class ml:Model ; sh:message "A base model must itself be a Model in the KG (no dangling lineage links)." ] ;
+    sh:property [ sh:path ml:createdBy ; sh:minCount 1 ; sh:class ml:Author ] ;
+    sh:property [ sh:path ml:hasBaseLink ; sh:class ml:BaseLink ] ;
+    sh:property [ sh:path ml:verificationStatus ; sh:minCount 1 ; sh:in ( "gold-verified" "base-link-from-card-text" "seed-unverified" ) ] .
+ml:BaseLinkShape a sh:NodeShape ; sh:targetClass ml:BaseLink ;
+    sh:property [ sh:path ml:linkTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ml:Model ; sh:message "A base link must point to exactly one model in the KG." ] ;
+    sh:property [ sh:path ml:baseLinkSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "hub-metadata" "card-text" "unverified" ) ; sh:message "A base link needs an evidence level." ] .
+ml:LicenseShape a sh:NodeShape ; sh:targetClass ml:License ;
+    sh:property [ sh:path ml:hasTier ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ml:LicenseTier ; sh:message "Every license must map to exactly one tier." ] ;
+    sh:property [ sh:path ml:commercialUse ; sh:minCount 1 ] .
+ml:SourceShape a sh:NodeShape ; sh:targetClass ml:SourceRecord ;
+    sh:property [ sh:path ml:hubUrl ; sh:minCount 1 ; sh:datatype xsd:anyURI ] .
+<http://modellineage.example.org/ontology>
+    sh:declare [ sh:prefix "ml" ; sh:namespace "http://modellineage.example.org/ontology#"^^xsd:anyURI ] .
+
+ml:NoCycleShape a sh:NodeShape ; sh:targetClass ml:Model ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Lineage must be acyclic: a model cannot descend from itself." ;
+        sh:prefixes <http://modellineage.example.org/ontology> ;
+        sh:select """SELECT $this WHERE { $this ml:derivedFrom+ $this }"""
+    ] .

@@ -1,0 +1,12 @@
+# R4a  License propagation (advisory): an ancestor has a STRICTER license tier than the model's own declared license.
+# Explicit facts:  M descendsFrom A ; M hasLicense L_M (tier rank r_M) ; A hasLicense L_A (tier rank r_A) ; r_A > r_M  (r_M = 0 means "license not stated": then only r_A >= 2 counts; an UnknownTier ancestor has r_A = 0 and never restricts)
+# Inferred facts:  M potentiallyRestrictedBy A ;  M restrictionLicense L_A
+PREFIX ml: <http://modellineage.example.org/ontology#>
+CONSTRUCT { ?m ml:potentiallyRestrictedBy ?a . ?m ml:restrictionLicense ?la }
+WHERE {
+  ?m ml:descendsFrom ?a .
+  ?m ml:hasLicense/ml:hasTier/ml:tierRank ?rm .
+  ?a ml:hasLicense ?la .
+  ?la ml:hasTier/ml:tierRank ?ra .
+  FILTER (?ra > ?rm && (?rm >= 1 || ?ra >= 2))   # unknown own license (rank 0) is flagged only by conditional / non-commercial ancestors, never by a permissive one
+}

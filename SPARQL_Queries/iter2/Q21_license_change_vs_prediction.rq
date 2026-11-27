@@ -1,0 +1,15 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# Iteration 2 / hybrid: for predictions that are NOT confirmed, which license tier would the predicted base add?  (what-if view; never stored as fact)
+SELECT ?modelId ?predictedBaseId ?ownTier ?predictedBaseTier WHERE {
+  ?p a ml:LinkPrediction ; ml:predictionFor ?m ; ml:predictedBase ?b ; ml:predictionRank 1 ; ml:confirmedByStoredLink false .
+  ?m ml:modelId ?modelId ; ml:hasLicense/ml:hasTier/rdfs:label ?ownTier .
+  ?b ml:modelId ?predictedBaseId ; ml:hasLicense/ml:hasTier/rdfs:label ?predictedBaseTier .
+} ORDER BY ?modelId

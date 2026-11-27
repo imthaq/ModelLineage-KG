@@ -1,0 +1,5 @@
+# R8  Unknown license in the lineage: a model has an ancestor whose license is not stated (UnknownTier).
+#     Such an ancestor is NOT treated as a restriction (rule R4a), but the license chain cannot be confirmed, so the advisor must say so.
+PREFIX ml: <http://modellineage.example.org/ontology#>
+CONSTRUCT { ?m ml:unknownLicenseAncestor ?a }
+WHERE { ?m ml:descendsFrom ?a . ?a ml:hasLicense/ml:hasTier ml:UnknownTier }

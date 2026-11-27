@@ -1,0 +1,13 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ5  How many models of each family fall into each effective license tier?
+# Techniques: aggregation (COUNT, GROUP BY) over inferred primaryFamily (rule R7: exactly one family per model, so the counts add up to the number of models) and effectiveTier
+SELECT ?family ?effectiveTier (COUNT(?m) AS ?models) WHERE {
+  ?m ml:primaryFamily/rdfs:label ?family ; ml:effectiveTier/rdfs:label ?effectiveTier .
+} GROUP BY ?family ?effectiveTier ORDER BY ?family ?effectiveTier

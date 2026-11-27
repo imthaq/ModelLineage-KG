@@ -1,0 +1,21 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M01 - direct (stored) facts and the inferred primary family / generation of ONE model.   the MODEL placeholder is replaced by <model URI>.
+CONSTRUCT {
+  ?m ml:hasLicense ?lic . ?lic ml:hasTier ?tier . ?lic ml:commercialUse ?cu .
+  ?m ml:supportsTask ?t . ?m ml:createdBy ?a . ?m ml:derivedFrom ?b . ?m ml:primaryFamily ?f .
+  ?m ml:generation ?g . ?m ml:verificationStatus ?v . ?m ml:trainedOn ?d . ?m ml:supportsLanguage ?l . ?m rdf:type ?cls .
+} WHERE {
+  VALUES ?m { __MODEL__ }
+  { ?m ml:hasLicense ?lic . ?lic ml:hasTier ?tier ; ml:commercialUse ?cu }
+  UNION { ?m ml:supportsTask ?t } UNION { ?m ml:createdBy ?a } UNION { ?m ml:derivedFrom ?b }
+  UNION { ?m ml:primaryFamily ?f } UNION { ?m ml:generation ?g } UNION { ?m ml:verificationStatus ?v }
+  UNION { ?m ml:trainedOn ?d } UNION { ?m ml:supportsLanguage ?l }
+  UNION { ?m rdf:type ?cls . FILTER (?cls IN (ml:FoundationModel, ml:DerivedModel, ml:FineTunedModel, ml:QuantizedModel, ml:AdapterModel, ml:MergedModel)) }
+}

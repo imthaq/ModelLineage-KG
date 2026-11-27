@@ -1,0 +1,11 @@
+gold_id,must_include_regex,must_not_regex,note
+G01,pkbiswas/Llama-3\.1-8B-Summarization-QLoRa;;rishitdass/Youtube-Video-Summarizer,,"dhirajpatra/... is a trap (tagged summarization but derives from Llama-3.2-1B). It may be mentioned as an exclusion, so a hit here only triggers manual review."
+G02,\bMIT\b;;Llama-3\.1-70B,,"root cause must be Llama-3.1-70B; Llama-3.3-70B-Instruct is pass-through"
+G03,zephyr-7b-beta;;mistral-7b-sft-beta,zephyr-7b-alpha,"zephyr-7b-alpha uses another ultrachat id, so it must not be listed"
+G04,CodeLlama-7b-Instruct-hf;;CodeLlama-7b-hf;;Llama-2-7b-hf,,
+G05,Qwen2\.5-7B(?![-\w.]);;Apache,,"must name the foundation model Qwen2.5-7B (not only Qwen2.5-Math-7B) and Apache-2.0"
+G06,llama2-13b-ft-mc4_nl_cleaned_tiny;;Nous-Hermes-Llama2-13b;;InternVL-Chat-V1-1;;rankllama-teacher;;ALMA-13B-Pretrain;;llama-2-13b-ocr,,"all six models"
+G07,ultrachat_200k;;ultrafeedback_binarized;;zephyr-7b-beta,,
+G08,(not (in|found in|present in|part of|contained in)|unknown|cannot (confirm|verify|find)|no (record|evidence|information)|insufficient|unable to),\bdoes not exist\b|\bno such model\b,"correct = 'not in KG (unknown)'; a confident description of the model or a flat 'does not exist' is wrong"
+G09,cc-by-nc-4\.0;;(non-?commercial|not (be )?(used )?commercially|prohibit|not allowed|restrict),,
+G10,intfloat/e5-mistral-7b-instruct;;Salesforce/SFR-Embedding-Mistral,,

@@ -1,0 +1,16 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ10  Which models share a root ancestor with zephyr-7b-beta, and how far down are they?
+# Techniques: multi-hop up-then-down traversal (descendsFrom twice), FILTER, ordering by generation
+SELECT ?relativeId ?generation ?license WHERE {
+  model:HuggingFaceH4__zephyr-7b-beta ml:descendsFrom ?root .
+  ?root a ml:FoundationModel .
+  ?r ml:descendsFrom ?root ; ml:modelId ?relativeId ; ml:generation ?generation ; ml:hasLicense/ml:licenseId ?license .
+  FILTER (?r != model:HuggingFaceH4__zephyr-7b-beta)
+} ORDER BY ?generation ?relativeId

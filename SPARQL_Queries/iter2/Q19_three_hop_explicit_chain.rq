@@ -1,0 +1,15 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# Iteration 2 / multi-hop over EXPLICIT edges only: a 3-hop derivedFrom property path (no reasoner needed) and the license at each end.
+SELECT ?childId ?rootId ?childLicense ?rootLicense WHERE {
+  ?c ml:derivedFrom/ml:derivedFrom/ml:derivedFrom ?r .
+  ?c ml:modelId ?childId ; ml:hasLicense/ml:licenseId ?childLicense .
+  ?r ml:modelId ?rootId ; ml:hasLicense/ml:licenseId ?rootLicense .
+} ORDER BY ?rootId ?childId

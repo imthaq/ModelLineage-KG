@@ -1,0 +1,12 @@
+# R4c  Root-cause restriction: among the ancestors that potentially restrict M (rule R4a), keep only those that have
+#      no restricting ancestor of their own between them and the root of the restriction.
+# Explicit/derived facts:  M potentiallyRestrictedBy A ; M potentiallyRestrictedBy B ; A descendsFrom B
+# Inferred fact:           M primaryRestriction B   (A is only a pass-through: it inherits B's license terms)
+# Example: DeepSeek-R1-Distill-Llama-70B is restricted by Llama-3.3-70B-Instruct and Llama-3.1-70B;
+#          3.3 descends from 3.1, so the primary restriction is Llama-3.1-70B.
+PREFIX ml: <http://modellineage.example.org/ontology#>
+CONSTRUCT { ?m ml:primaryRestriction ?a }
+WHERE {
+  ?m ml:potentiallyRestrictedBy ?a .
+  FILTER NOT EXISTS { ?m ml:potentiallyRestrictedBy ?b . ?a ml:descendsFrom ?b . FILTER (?a != ?b) }
+}

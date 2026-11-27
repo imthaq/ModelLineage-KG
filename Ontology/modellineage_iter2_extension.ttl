@@ -1,0 +1,27 @@
+@prefix ml:   <http://modellineage.example.org/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# Iteration 2 extension of the ModelLineage ontology (the Iteration 1 file is NOT changed, so every Iteration 1 count stays valid).
+# Purpose: represent PREDICTED links (hybrid TransE + rules) as reified hypotheses that can never be confused with stored or inferred facts.
+<http://modellineage.example.org/ontology/iteration2> a owl:Ontology ;
+    owl:imports <http://modellineage.example.org/ontology> ;
+    dct:title "ModelLineage-KG Ontology - Iteration 2 extension" ;
+    owl:versionInfo "2.0-iteration2" .
+
+ml:LinkPrediction a owl:Class ; rdfs:label "Link prediction" ;
+    rdfs:comment "A hypothesis that model X was derived from model Y, produced by the hybrid reasoner. NOT a fact: it lives in kg_predicted.ttl only." .
+ml:Predicted a ml:FactType ; rdfs:label "Predicted" ;
+    rdfs:comment "Produced by embedding + rule scoring; must be reported as a prediction, never as a confirmed or inferred fact." .
+
+ml:predictionFor a owl:ObjectProperty ; rdfs:label "prediction for" ; rdfs:domain ml:LinkPrediction ; rdfs:range ml:Model ;
+    rdfs:comment "The (derived) model whose base model is being predicted." .
+ml:predictedBase a owl:ObjectProperty ; rdfs:label "predicted base" ; rdfs:domain ml:LinkPrediction ; rdfs:range ml:Model .
+ml:predictionScore a owl:DatatypeProperty ; rdfs:label "prediction score" ; rdfs:domain ml:LinkPrediction ; rdfs:range xsd:decimal ;
+    rdfs:comment "Hybrid score (z-scored TransE plus weighted rule evidence). Higher = more plausible; not a probability." .
+ml:predictionRank a owl:DatatypeProperty ; rdfs:label "prediction rank" ; rdfs:domain ml:LinkPrediction ; rdfs:range xsd:integer .
+ml:predictionMethod a owl:DatatypeProperty ; rdfs:label "prediction method" ; rdfs:domain ml:LinkPrediction ; rdfs:range xsd:string .
+ml:confirmedByStoredLink a owl:DatatypeProperty ; rdfs:label "confirmed by stored link" ; rdfs:domain ml:LinkPrediction ; rdfs:range xsd:boolean ;
+    rdfs:comment "True when the predicted base equals a base link that exists in the stored graph (used for evaluation of held-out links)." .

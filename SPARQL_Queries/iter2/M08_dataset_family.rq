@@ -1,0 +1,12 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M08 - multi-constraint: trained on a dataset (stored), family (inferred through the property chain), language (stored).
+# the CONSTRAINTS placeholder is replaced by the triple patterns for the constraints found in the question.
+CONSTRUCT { ?x ml:trainedOn ?d . ?x ml:belongsToFamily ?f . ?x ml:supportsLanguage ?lg . ?x ml:hasLicense ?l }
+WHERE { ?x ml:hasLicense ?l . __CONSTRAINTS__ }

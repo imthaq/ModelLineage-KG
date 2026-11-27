@@ -1,0 +1,18 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# Iteration 2 / multi-hop: models at least two hops below a root that (a) inherit training data from an ancestor and (b) are potentially restricted
+# by a root-cause ancestor.  Combines inferred descendsFrom, indirectlyTrainedOn (property chain), primaryRestriction (rules R4a + R4c) and generation.
+SELECT ?modelId ?generation ?inheritedDataset ?rootCause ?restrictionLicense WHERE {
+  ?m ml:generation ?generation ; ml:modelId ?modelId ;
+     ml:indirectlyTrainedOn/rdfs:label ?inheritedDataset ;
+     ml:primaryRestriction ?rc .
+  ?rc ml:modelId ?rootCause ; ml:hasLicense/ml:licenseId ?restrictionLicense .
+  FILTER (?generation >= 2)
+} ORDER BY DESC(?generation) ?modelId ?rootCause ?inheritedDataset ?restrictionLicense LIMIT 40

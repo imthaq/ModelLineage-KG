@@ -1,0 +1,12 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+# Retrieval module M09 - aggregation (computed, not a stored or inferred triple): models per family and effective license tier.
+SELECT ?family ?tier (COUNT(?m) AS ?models) WHERE {
+  ?m ml:primaryFamily/rdfs:label ?family ; ml:effectiveTier/rdfs:label ?tier .
+} GROUP BY ?family ?tier ORDER BY ?family ?tier

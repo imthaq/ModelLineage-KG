@@ -1,0 +1,11 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix ml:  <http://modellineage.example.org/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Integrity constraints for RDF_Knowledge_Graph/kg_predicted.ttl (run: python -m kgqa.reasoning.validate_predicted)
+ml:LinkPredictionShape a sh:NodeShape ; sh:targetClass ml:LinkPrediction ;
+    sh:property [ sh:path ml:predictionFor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ml:Model ] ;
+    sh:property [ sh:path ml:predictedBase ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ml:Model ] ;
+    sh:property [ sh:path ml:predictionScore ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path ml:predictionRank ; sh:minCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path ml:hasFactType ; sh:minCount 1 ; sh:hasValue ml:Predicted ; sh:message "A prediction must be labelled ml:Predicted." ] .

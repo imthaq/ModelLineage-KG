@@ -1,0 +1,14 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ9  Which models are vision-language, embedding, ranking, classification or sentence-similarity models, with family and license?
+# Techniques: UNION of task patterns
+SELECT ?modelId ?task ?family ?license WHERE {
+  { ?m ml:supportsTask task:image-text-to-text } UNION { ?m ml:supportsTask task:feature-extraction } UNION { ?m ml:supportsTask task:text-ranking } UNION { ?m ml:supportsTask task:sentence-similarity } UNION { ?m ml:supportsTask task:text-classification }
+  ?m ml:supportsTask/rdfs:label ?task ; ml:modelId ?modelId ; ml:belongsToFamily/rdfs:label ?family ; ml:hasLicense/ml:licenseId ?license .
+} ORDER BY ?task ?modelId

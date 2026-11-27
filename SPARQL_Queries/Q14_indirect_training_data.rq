@@ -1,0 +1,16 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ14  Which models were never listed as trained on a dataset themselves but inherit it from an ancestor?
+# Techniques: inference-dependent (property chain descendsFrom o trainedOn), FILTER NOT EXISTS
+SELECT ?modelId ?datasetId ?viaAncestor WHERE {
+  ?m ml:indirectlyTrainedOn ?d ; ml:modelId ?modelId .
+  ?d rdfs:label ?datasetId .
+  ?m ml:descendsFrom ?a . ?a ml:trainedOn ?d ; ml:modelId ?viaAncestor .
+  FILTER NOT EXISTS { ?m ml:trainedOn ?d }
+} ORDER BY ?modelId

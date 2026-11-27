@@ -1,0 +1,15 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ3  Which models were trained on ultrachat_200k, belong to the Mistral family and support English?
+# Techniques: basic graph pattern + inferred belongsToFamily (property chain) -- inference-dependent
+SELECT ?modelId ?license WHERE {
+  ?m ml:trainedOn dataset:HuggingFaceH4__ultrachat_200k ;
+     ml:belongsToFamily family:Mistral ; ml:supportsLanguage lang:en ;
+     ml:modelId ?modelId ; ml:hasLicense/ml:licenseId ?license .
+} ORDER BY ?modelId

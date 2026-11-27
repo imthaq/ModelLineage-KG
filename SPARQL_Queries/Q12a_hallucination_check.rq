@@ -1,0 +1,11 @@
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX model: <http://modellineage.example.org/resource/model/>
+PREFIX task: <http://modellineage.example.org/resource/task/>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+PREFIX lang: <http://modellineage.example.org/resource/lang/>
+PREFIX dataset: <http://modellineage.example.org/resource/dataset/>
+
+# CQ12  Is meta-llama/Llama-3-70B-Super-Instruct a model in the KG?   (closed-world over the KG ONLY)
+# false means "not in this KG" -- it is NOT proof that the model does not exist on the Hub (the KG holds a curated subset). See Q12c.
+ASK { ?m ml:modelId "meta-llama/Llama-3-70B-Super-Instruct" }

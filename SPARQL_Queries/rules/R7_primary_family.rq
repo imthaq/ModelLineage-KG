@@ -1,0 +1,18 @@
+# R7  Primary family: one family per model, so that per-family counts add up to the number of models.
+#     exactly one named family (Llama / Mistral / Qwen / Gemma) among belongsToFamily -> that family
+#     several named families (merge of different families)                          -> family:Mixed
+#     no named family (e.g. only family:Other roots)                                -> family:Other
+# The type / label triples are only produced for families that do not exist yet (Mixed, Other).
+PREFIX ml: <http://modellineage.example.org/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX family: <http://modellineage.example.org/resource/family/>
+CONSTRUCT { ?m ml:primaryFamily ?pf . ?newFam a ml:ModelFamily ; rdfs:label ?newLabel }
+WHERE {
+  { SELECT ?m (COUNT(DISTINCT ?nf) AS ?n) (SAMPLE(?nf) AS ?one) WHERE {
+      ?m a ml:Model .
+      OPTIONAL { ?m ml:belongsToFamily ?nf . ?nf rdfs:label ?l . FILTER (?l IN ("Llama", "Mistral", "Qwen", "Gemma")) }
+    } GROUP BY ?m }
+  BIND (IF(?n = 1, ?one, IF(?n > 1, family:Mixed, family:Other)) AS ?pf)
+  BIND (IF(?n = 1, ?unboundOnPurpose, ?pf) AS ?newFam)
+  BIND (IF(?n > 1, "Mixed", "Other") AS ?newLabel)
+}
