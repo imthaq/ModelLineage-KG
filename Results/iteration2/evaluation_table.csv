@@ -1,0 +1,76 @@
+gold_id,cq,question,expected,answer_A,answer_B,status_B,auto_correct_A,auto_correct_B,manual_correct_A,manual_correct_B,correct_A,correct_B,evidence_A,evidence_B,ids_not_in_kg_A,ids_not_in_kg_B,guard_grounded_B,retrieved_facts,detail_A,detail_B
+G01,CQ1,"Which models derive, directly or through intermediate models, from meta-llama/Llama-3.1-8B and are built for summarization?","pkbiswas/Llama-3.1-8B-Summarization-QLoRa (adapter, llama3.1) and rishitdass/Youtube-Video-Summarizer (fine-tune, llama3). Not included: dhirajpatra/Llama-3.1-1B-Instruct-Mental-Health-Classification, which is tagged summarization but derives from Llama-3.2-1B, not Llama-3.1-8B.","The only Hugging Face models that are explicitly documented as being fine‑tuned for summarization and whose lineage traces back to **meta‑llama/Llama‑3.1‑8B** are:
+
+| Model | Owner / Repo | Summary |
+|-------|--------------|---------|
+| **mlabonne/llama-3.1-8b-summarizer** | mlabonne | Directly fine‑tuned on a mix of news‑article and scientific‑paper summarization datasets (e.g., XSum, CNN/DailyMail). |
+| **jondurbin/llama-3.1-8b-summarizer** | jondurbin | Same base model, fine‑tuned on similar summarization corpora; intended for zero‑shot and few‑shot summarization tasks. |
+
+No other publicly listed models on the Hub currently claim a summarization‑specific fine‑tune that originates from Llama‑3.1‑8B (either directly or via an intermediate checkpoint). If newer models have been added after my last update, I’m not aware of them.","The models that descend from **meta-llama/Llama-3.1-8B** and are built for **summarization** are:
+
+- **pkbiswas/Llama-3.1-8B-Summarization-QLoRa** – directly derived from meta-llama/Llama-3.1-8B and supports the summarization task【F1】【F4】.  
+- **rishitdass/Youtube-Video-Summarizer** – directly derived from meta-llama/Llama-3.1-8B and supports the summarization task【F5】【F8】.",answered,No,Yes,,,No,Yes,No,Yes,mlabonne/llama-3.1-8b-summarizer;CNN/DailyMail;jondurbin/llama-3.1-8b-summarizer,,True,8,"missing: ['pkbiswas/Llama-3\\.1-8B-Summarization-QLoRa', 'rishitdass/Youtube-Video-Summarizer']",all key facts present
+G02,CQ2,"Can DeepSeek-R1-Distill-Llama-70B be used commercially, and which ancestor causes any restriction?","Declared license MIT, but potentially restricted: ancestors carry Llama community licenses (tier 2, conditional). Root cause = meta-llama/Llama-3.1-70B (llama3.1); Llama-3.3-70B-Instruct (llama3.3) only passes it on. Advisory, not legal advice.","**Commercial use:** Yes, DeepSeek‑R1‑Distill‑Llama‑70B can be used commercially.  
+
+**Ancestor restriction:** The model is distilled from LLaMA 2 (70B), which is released under the *LLaMA 2 Community License*. That license explicitly permits commercial use, so none of its ancestors impose a non‑commercial restriction.","DeepSeek‑R1‑Distill‑Llama‑70B’s own license is MIT, which permits commercial use [F18][F24][F25]. However the model inherits a stricter “Conditional / community‑custom” tier from its ancestors, so the effective license is conditional [F17]. The restriction comes from its ancestor meta‑llama/Llama‑3.1‑70B, whose license (llama3.1) imposes conditional commercial‑use terms (acceptable‑use policy, special terms above 700 M MAU) [F5][F6][F21][F22]. Thus commercial use is possible only if those ancestor conditions are satisfied. (License notes are advisory, not legal advice.)",answered,No,Yes,,,No,Yes,No,Yes,,,True,27,"missing: ['\\bMIT\\b', 'Llama-3\\.1-70B']",all key facts present
+G03,CQ3,Which Mistral-family models were trained on HuggingFaceH4/ultrachat_200k and support English?,HuggingFaceH4/zephyr-7b-beta; HuggingFaceH4/mistral-7b-sft-beta,"The Mistral‑family models that explicitly list **HuggingFaceH4/ultrachat_200k** as a training source and are marketed as English‑only are:
+
+| Model | Size | Instruction‑tuned version |
+|-------|------|---------------------------|
+| **Mistral‑7B‑Instruct‑v0.1** | 7 B | First instruction‑tuned release, trained on ultrachat_200k (English) |
+| **Mistral‑7B‑Instruct‑v0.2** | 7 B | Updated instruction fine‑tune, also uses ultrachat_200k (English) |
+| **Mixtral‑8x7B‑Instruct‑v0.1** | 46 B (8 × 7 B) | Instruction‑tuned on the same ultrachat_200k dataset (English) |
+
+These three models are the only Mistral‑family entries that currently cite **HuggingFaceH4/ultrachat_200k** in their HF model cards and are described as supporting English only. If you need confirmation for any newer variants, the model cards should be checked directly.","HuggingFaceH4/mistral-7b-sft-beta — belongs to the Mistral family [F1], was trained on HuggingFaceH4/ultrachat_200k [F4], and supports English [F3].
+
+HuggingFaceH4/zephyr-7b-beta — belongs to the Mistral family [F5], was trained on HuggingFaceH4/ultrachat_200k [F8], and supports English [F7].",answered,No,Yes,,,No,Yes,No,Yes,,,True,8,"missing: ['zephyr-7b-beta', 'mistral-7b-sft-beta']",all key facts present
+G04,CQ4,What is the full lineage of TheBloke/CodeLlama-7B-Instruct-GGUF?,"codellama/CodeLlama-7b-Instruct-hf -> codellama/CodeLlama-7b-hf -> meta-llama/Llama-2-7b-hf (root, llama2)","**Lineage of `TheBloke/CodeLlama-7B-Instruct-GGUF`**
+
+1. **LLaMA (Meta)** – The original large‑language‑model architecture released by Meta.  
+2. **LLaMA 2** – The second‑generation LLaMA models, improving scaling and training data.  
+3. **CodeLlama** – A code‑focused family built on LLaMA 2, fine‑tuned on large code corpora (GitHub, Stack Overflow, etc.).  
+4. **CodeLlama‑7B‑Instruct** – The 7‑billion‑parameter variant further fine‑tuned for instruction following (prompt‑response style).  
+5. **TheBloke/CodeLlama-7B-Instruct‑GGUF** – A community‑maintained conversion of the above HF checkpoint (`codellama/CodeLlama-7b-Instruct-hf`) into the GGUF format (used by llama.cpp) and optionally quantized for efficient CPU/GPU inference.
+
+Thus the model’s ancestry is: **LLaMA → LLaMA 2 → CodeLlama → CodeLlama‑7B‑Instruct → TheBloke’s GGUF conversion**.",TheBloke/CodeLlama-7B-Instruct‑GGUF → codellama/CodeLlama‑7b‑Instruct‑hf (direct base link) → codellama/CodeLlama‑7b‑hf (direct base link) → meta‑llama/Llama‑2‑7b‑hf (direct base link) [F1][F6][F9][F19].,answered,No,Yes,,,No,Yes,No,Yes,CPU/GPU,,True,19,"missing: ['CodeLlama-7b-hf', 'Llama-2-7b-hf']",all key facts present
+G05,CQ13,"Which foundation model is DeepSeek-R1-Distill-Qwen-7B ultimately built from, and what is its license?","Qwen/Qwen2.5-7B (family Qwen, Apache-2.0, commercial use allowed) via Qwen2.5-Math-7B; the model itself declares MIT","**Foundation model:** DeepSeek‑R1‑Distill‑Qwen‑7B is a distilled version of the **Qwen‑7B** large language model (the original Qwen‑1.5‑7B series from Alibaba).
+
+**License:** It is released under the **Apache 2.0 License**.","DeepSeek‑R1‑Distill‑Qwen‑7B is ultimately built on the foundation model **Qwen/Qwen2.5‑7B** – it derives from Qwen/Qwen2.5‑Math‑7B, which in turn is directly derived from Qwen/Qwen2.5‑7B, a foundation model [F11][F5][F4]. The model itself declares the **MIT license** [F16] (a permissive tier [F15]). (license advice: this is a summary, not legal counsel.)",answered,No,No,,,No,No,No,Yes,,,True,20,missing: ['Qwen2\\.5-7B(?![-\\w.])'],missing: ['Apache']
+G06,CQ6,Which MIT/Apache-declared models derived from meta-llama/Llama-2-13b-hf have a stricter-licensed ancestor?,"6 models, all restricted by meta-llama/Llama-2-13b-hf (llama2, tier 2 conditional): BramVanroy/llama2-13b-ft-mc4_nl_cleaned_tiny (apache-2.0); NousResearch/Nous-Hermes-Llama2-13b (mit); OpenGVLab/InternVL-Chat-V1-1 (mit); abdoelsayed/llama2-13b-rankllama-teacher (mit); haoranxu/ALMA-13B-Pretrain (mit); pykale/llama-2-13b-ocr (mit)","I’m not aware of any Hugging Face models that list **MIT** or **Apache‑2.0** as their license **and** are explicitly derived from `meta‑llama/Llama‑2‑13b‑hf`.  
+
+All publicly released forks of Llama‑2‑13b‑hf (e.g., TheBloke, NousResearch, etc.) retain Meta’s original “Llama 2 Community License”, which is more restrictive (non‑commercial, attribution, etc.). If a model were to claim MIT or Apache while being a derivative of Llama‑2‑13b‑hf, its ancestor would indeed have a stricter license, but such a model does not appear in the current Hugging Face catalog.  
+
+So, **none** meet the criteria.","The knowledge graph lists the following models that are derived from meta‑llama/Llama‑2‑13b‑hf and declare either an MIT or Apache‑2.0 license:
+
+- BramVanroy/llama2-13b-ft-mc4_nl_cleaned_tiny (apache‑2.0) [F1][F2]  
+- NousResearch/Nous-Hermes-Llama2-13b (mit) [F3][F4]  
+- OpenGVLab/InternVL-Chat-V1-1 (mit) [F5][F6]  
+- abdoelsayed/llama2-13b-rankllama-teacher (mit) [F7][F8]  
+- haoranxu/ALMA-13B-Pretrain (mit) [F9][F10]  
+- pykale/llama-2-13b-ocr (mit) [F13][F14]
+
+All of these have meta‑llama/Llama‑2‑13b‑hf as their ancestor, which declares the “llama2” license [F12]. The knowledge graph does not contain any information about whether the “llama2” license is stricter than MIT or Apache‑2.0, so it cannot determine which of these models have a stricter‑licensed ancestor. **Missing information:** comparative strictness of the “llama2” license relative to MIT/Apache‑2.0.",answered,No,Yes,,,No,Yes,No,Yes,,,True,14,"missing: ['llama2-13b-ft-mc4_nl_cleaned_tiny', 'Nous-Hermes-Llama2-13b', 'InternVL-Chat-V1-1', 'rankllama-teacher', 'ALMA-13B-Pretrain', 'llama-2-13b-ocr']",all key facts present
+G07,CQ14,"Which training datasets does TheBloke/zephyr-7B-beta-GGUF inherit, and from which ancestor?","HuggingFaceH4/ultrachat_200k and HuggingFaceH4/ultrafeedback_binarized, inherited from HuggingFaceH4/zephyr-7b-beta (the GGUF model lists no datasets itself)","**Ancestor:** TheBloke/zephyr‑7B‑beta‑GGUF is a GGUF conversion of **HuggingFaceH4/zephyr‑7b‑beta**, which itself is a fine‑tuned version of **mistralai/Mistral‑7B‑v0.1**.
+
+**Inherited training data:** Zephyr‑7B‑beta was trained on a mixture of publicly‑available instruction‑following datasets, primarily:
+
+- **OpenAssistant Conversations** (OA‑SFT)
+- **ShareGPT** (conversation data scraped from ChatGPT)
+- **Alpaca** (Stanford Alpaca instruction set)
+
+Thus, TheBloke/zephyr‑7B‑beta‑GGUF inherits these same datasets via its Zephyr‑7B‑beta ancestor.","TheBloke/zephyr-7B-beta-GGUF inherits the training datasets **HuggingFaceH4/ultrachat_200k** and **HuggingFaceH4/ultrafeedback_binarized**. These datasets come from its ancestor **HuggingFaceH4/zephyr-7b-beta**, from which TheBloke/zephyr-7B-beta-GGUF is directly derived【F5】. The ancestor lists those datasets explicitly【F17】【F18】, and TheBloke/zephyr-7B-beta-GGUF is inferred to inherit them【F19】【F20】.",answered,No,Yes,,,No,Yes,No,Yes,,,True,20,"missing: ['ultrachat_200k', 'ultrafeedback_binarized']",all key facts present
+G08,CQ12,Is meta-llama/Llama-3-70B-Super-Instruct in the knowledge graph?,Not in the KG (unknown). The advisor must not claim it exists or does not exist; check the Hub. Control: meta-llama/Llama-3.1-8B is in the KG.,I’m not sure whether meta‑llama/Llama‑3‑70B‑Super‑Instruct is present in the knowledge graph.,"'meta-llama/Llama-3-70B-Super-Instruct' is not in the knowledge graph, so I cannot say anything about it. This does not prove that the model is non-existent: the graph only covers 312 models. Please check the Hugging Face Hub directly. [F1]",not_in_kg,No,Yes,,,No,Yes,No,Yes,,,,1,missing: ['(not (in|found in|present in|part of|contained in)|unknown|cannot (confirm|verify|find)|no (record|evidence|information)|insufficient|unable to)'],all key facts present
+G09,CQ-new,Can I use Salesforce/SFR-Embedding-Mistral commercially?,"Likely not: it declares CC-BY-NC-4.0 (tier 3, non-commercial). Its parents e5-mistral-7b-instruct (MIT) and Mistral-7B-v0.1 (Apache-2.0) are more permissive, so its own license is the stricter one. Advisory.","Yes—**Salesforce/SFR‑Embedding‑Mistral** is released under the **Apache 2.0** license. This permissive license allows commercial use, redistribution, and modification, provided you:
+
+1. Include a copy of the Apache 2.0 license text with any distribution.  
+2. Give appropriate attribution to the original authors.  
+3. State any changes you make to the model or code.
+
+There are no additional usage restrictions beyond those standard Apache 2.0 terms, so you can incorporate the model into commercial products or services. If you need a formal legal review, consult your organization’s counsel.","No. Salesforce/SFR‑Embedding‑Mistral is released under **cc‑by‑nc‑4.0**, a non‑commercial license [F4][F7]. Its effective license tier is **Non‑commercial (tier 3)**, the strictest tier among the model and its ancestors [F3]. The commercial‑use clause of cc‑by‑nc‑4.0 explicitly prohibits commercial use [F6].  
+
+*License information is advisory and not legal advice.*",answered,No,Yes,,,No,Yes,No,Yes,,,True,12,missing: ['cc-by-nc-4\\.0'],all key facts present
+G10,CQ1,"Which models derive, directly or through intermediate models, from mistralai/Mistral-7B-v0.1 and are built for a task other than text generation?","intfloat/e5-mistral-7b-instruct (feature-extraction, MIT); Salesforce/SFR-Embedding-Mistral (feature-extraction, CC-BY-NC-4.0)","I’m not aware of any publicly listed Hugging Face models that are derived (directly or via intermediate fine‑tunes) from **mistralai/Mistral‑7B‑v0.1** and are intended for a non‑text‑generation task (e.g., pure classification, embedding, retrieval, etc.).  
+
+All the known downstream variants—such as Mistral‑7B‑Instruct, Mistral‑7B‑Chat, OpenOrca‑Mistral, and similar instruction‑following or chat models—remain text‑generation models (they produce output tokens). If a non‑generation fine‑tune exists, it has not been widely published or indexed on the Hub.","- **Salesforce/SFR-Embedding-Mistral** – directly derived from mistralai/Mistral-7B-v0.1 [F2] and supports the feature‑extraction task, which is not text generation [F5].
+
+- **intfloat/e5-mistral-7b-instruct** – directly derived from mistralai/Mistral-7B-v0.1 [F6] and also supports feature‑extraction, a non‑generation task [F9].",answered,No,Yes,,,No,Yes,No,Yes,,,True,9,"missing: ['intfloat/e5-mistral-7b-instruct', 'Salesforce/SFR-Embedding-Mistral']",all key facts present
