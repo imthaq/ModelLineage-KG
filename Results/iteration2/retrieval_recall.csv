@@ -1,0 +1,11 @@
+gold_id,status,modules,facts,key_facts_found,key_facts_total
+G01,answered,descendants,8,2,2
+G02,answered,lineage_up;license_risk;license_changes,27,2,2
+G03,answered,dataset_family,8,2,2
+G04,answered,lineage_up,19,3,3
+G05,answered,lineage_up;license_risk;license_changes,20,2,2
+G06,answered,license_conflicts,14,6,6
+G07,answered,lineage_up;training_data,20,3,3
+G08,not_in_kg,coverage,1,1,1
+G09,answered,license_risk;license_changes,12,2,2
+G10,answered,descendants,9,2,2
