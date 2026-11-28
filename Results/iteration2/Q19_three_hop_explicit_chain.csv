@@ -1,0 +1,17 @@
+childId,rootId,childLicense,rootLicense
+Qwen/Qwen2.5-Coder-7B-Instruct-GGUF,Qwen/Qwen2.5-7B,apache-2.0,apache-2.0
+Blackroot/Mirai-70B-1.0,allenai/Llama-3.1-Tulu-3-70B-SFT,unknown,llama3.1
+TheBloke/CodeLlama-7B-Instruct-GGUF,meta-llama/Llama-2-7b-hf,llama2,llama2
+yrju/CodeLlaMa-7B-dare-ties,meta-llama/Llama-2-7b-hf,apache-2.0,llama2
+yrju/CodeLlaMa-7B-dare-ties,meta-llama/Llama-2-7b-hf,apache-2.0,llama2
+Blackroot/Mirai-70B-2.1,meta-llama/Llama-3.1-70B,unknown,llama3.1
+Blackroot/Mirai-70B-2.1,meta-llama/Llama-3.1-70B,unknown,llama3.1
+EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1,meta-llama/Llama-3.1-70B,eva-llama3.3,llama3.1
+allenai/Llama-3.1-Tulu-3-70B,meta-llama/Llama-3.1-70B,llama3.1,llama3.1
+sophosympatheia/Nova-Tempus-70B-v0.1,meta-llama/Llama-3.1-70B,llama3.3,llama3.1
+sophosympatheia/Nova-Tempus-70B-v0.1,meta-llama/Llama-3.1-70B,llama3.3,llama3.1
+sophosympatheia/Nova-Tempus-70B-v0.1,meta-llama/Llama-3.3-70B-Instruct,llama3.3,llama3.3
+Blackroot/Mirai-70B-1.0,meta-llama/Meta-Llama-3-70B,unknown,llama3
+Blackroot/Mirai-70B-2.1,meta-llama/Meta-Llama-3-70B,unknown,llama3
+anakin87/Llama-3-8b-ita-ties,meta-llama/Meta-Llama-3-8B,llama3,llama3
+matrixportalx/Turkish-Llama3-8B-Merged-GGUF,meta-llama/Meta-Llama-3-8B,unknown,llama3
