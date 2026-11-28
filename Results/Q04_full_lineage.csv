@@ -1,0 +1,4 @@
+ancestorId,generation,license
+meta-llama/Llama-2-7b-hf,0,llama2
+codellama/CodeLlama-7b-hf,1,llama2
+codellama/CodeLlama-7b-Instruct-hf,2,llama2

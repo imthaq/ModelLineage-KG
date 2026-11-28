@@ -1,0 +1,3207 @@
+@prefix dataset: <http://modellineage.example.org/resource/dataset/> .
+@prefix family: <http://modellineage.example.org/resource/family/> .
+@prefix license: <http://modellineage.example.org/resource/license/> .
+@prefix ml: <http://modellineage.example.org/ontology#> .
+@prefix model: <http://modellineage.example.org/resource/model/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+model:Qwen__Qwen2-72B a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen2-72B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen2-72B-Instruct ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-72B a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-72B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-72B-Instruct ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-14B-Base a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen3-14B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen3-14B ;
+    ml:primaryFamily family:Qwen .
+
+model:google__gemma-3-12b-pt a ml:FoundationModel ;
+    ml:ancestorOf model:google__gemma-3-12b-it ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:google__gemma-3-12b-it ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-3-27b-pt a ml:FoundationModel ;
+    ml:ancestorOf model:google__gemma-3-27b-it ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:google__gemma-3-27b-it ;
+    ml:primaryFamily family:Gemma .
+
+model:meta-llama__CodeLlama-7b-hf a ml:FoundationModel ;
+    ml:ancestorOf model:DevQuasar-5__coma-7B-v0.1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:DevQuasar-5__coma-7B-v0.1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.1-405B a ml:FoundationModel ;
+    ml:ancestorOf model:meta-llama__Llama-3.1-405B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:meta-llama__Llama-3.1-405B-Instruct ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.2-11B-Vision a ml:FoundationModel ;
+    ml:ancestorOf model:meta-llama__Llama-3.2-11B-Vision-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:meta-llama__Llama-3.2-11B-Vision-Instruct ;
+    ml:primaryFamily family:Llama .
+
+model:mistralai__Mistral-Small-24B-Base-2501 a ml:FoundationModel ;
+    ml:ancestorOf model:mistralai__Mistral-Small-24B-Instruct-2501 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:mistralai__Mistral-Small-24B-Instruct-2501 ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mixtral-8x22B-v0.1 a ml:FoundationModel ;
+    ml:ancestorOf model:mistralai__Mixtral-8x22B-Instruct-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:mistralai__Mixtral-8x22B-Instruct-v0.1 ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mixtral-8x7B-v0.1 a ml:FoundationModel ;
+    ml:ancestorOf model:mistralai__Mixtral-8x7B-Instruct-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:mistralai__Mixtral-8x7B-Instruct-v0.1 ;
+    ml:primaryFamily family:Mistral .
+
+model:3adel25__Llama-3.1-8B-Customer-service-question-and-answer a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:AjayMukundS__Llama-2-7b-LTS-finetuned-v3 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:Alibaba-NLP__gte-Qwen2-7B-instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:BAAI__bge-multilingual-gemma2 a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2-9b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:BAAI__bge-reranker-v2-gemma a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:google__gemma-2b ;
+    ml:primaryFamily family:Gemma ;
+    ml:primaryRestriction model:google__gemma-2b ;
+    ml:restrictionLicense license:gemma .
+
+model:BidirLM__BidirLM-0.6B-Base a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-0.6B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:BidirLM__BidirLM-1B-Base a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-3-1b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:google__gemma-3-1b-pt ;
+    ml:primaryFamily family:Gemma ;
+    ml:primaryRestriction model:google__gemma-3-1b-pt ;
+    ml:restrictionLicense license:gemma .
+
+model:BramVanroy__llama2-13b-ft-mc4_nl_cleaned_tiny a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:Hailay__llama2-amharic-english-mt a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:HuggingFaceH4__mistral-7b-sft-beta a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:HuggingFaceH4__zephyr-7b-alpha a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:Intel__neural-chat-7b-v3-1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:KoichiYasuoka__Llama-3.2-1B-thai-ud-causal a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-1B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:LM-Lexicon__LM-Lexicon-8B-Dense-3D-EX a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:MarcoBrigo11__llama3-samsum a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:McGill-NLP__LLM2Vec-Gen-Llama31-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:McGill-NLP__LLM2Vec-Gen-Llama32-1B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-1B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.2-1B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.2-1B ;
+    ml:restrictionLicense license:llama3.2 .
+
+model:McGill-NLP__LLM2Vec-Gen-Llama32-3B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-3B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.2-3B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.2-3B ;
+    ml:restrictionLicense license:llama3.2 .
+
+model:NiuTrans__LaMaTE a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:NousResearch__Hermes-3-Llama-3.1-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:NousResearch__Hermes-3-Llama-3.1-8B-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:NousResearch__Hermes-4-70B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:NousResearch__Nous-Hermes-2-Mistral-7B-DPO a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:NousResearch__Nous-Hermes-Llama2-13b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:NousResearch__Nous-Hermes-llama-2-7b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:Open-Orca__Mistral-7B-OpenOrca a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:OpenGVLab__InternViT-6B-224px a ml:FoundationModel ;
+    ml:ancestorOf model:OpenGVLab__InternVL-Chat-V1-1,
+        model:OpenGVLab__InternViT-6B-448px-V1-0 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:OpenGVLab__InternViT-6B-448px-V1-0 ;
+    ml:primaryFamily family:Other .
+
+model:PhillipGre__llama2-13b-sctt-classification a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:PolynomeAI__Llama-3.1-8B-kkru a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:QuantFactory__Meta-Llama-3-8B-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:Qwen__QwQ-32B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-32B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2-72B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2-72B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2-7B a ml:FoundationModel ;
+    ml:ancestorOf model:Alibaba-NLP__gte-Qwen2-7B-instruct,
+        model:Qwen__Qwen2-7B-Instruct ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Alibaba-NLP__gte-Qwen2-7B-instruct,
+        model:Qwen__Qwen2-7B-Instruct ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2-7B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-0.5B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-0.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-1.5B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-1.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-14B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-14B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-3B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-3B ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-72B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-72B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-0.6B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-0.6B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-14B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-14B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-4B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-4B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-8B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-8B-Base a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen3-8B,
+        model:Qwen__Qwen3-Embedding-8B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen3-8B,
+        model:Qwen__Qwen3-Embedding-8B ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-Embedding-0.6B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-0.6B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-Embedding-4B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-4B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-Embedding-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-8B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-Reranker-0.6B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-0.6B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:RedHatAI__Meta-Llama-3.1-8B-FP8 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:ReliableAI__UCCIX-Llama2-13B a ml:FoundationModel ;
+    ml:ancestorOf model:wotsmun__mergekit-task_arithmetic-ucgbcqj,
+        model:wotsmun__mergekit-ties-pzsxkqs ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:wotsmun__mergekit-task_arithmetic-ucgbcqj,
+        model:wotsmun__mergekit-ties-pzsxkqs ;
+    ml:primaryFamily family:Llama .
+
+model:ShyamSaran-18__Python-wizard-Llama-3.1-8b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:ThanatosDi__Llama-3-Taiwan-8B-Instruct-128k-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__Llama-2-13B-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__Llama-2-13B-GPTQ a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__Llama-2-70B-AWQ a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__Llama-2-70B-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__Llama-2-70B-GPTQ a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__Llama-2-7B-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__Llama-2-7B-GPTQ a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheDrummer__Anubis-70B-v1 a ml:FoundationModel ;
+    ml:ancestorOf model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:effectiveTier ml:UnknownTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:primaryFamily family:Other .
+
+model:Thox-ai__ThoxWave-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:WijewardhanaNT__xnli_stage1_en_10000 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:YixuanEvenXu__Llama-3-70B-HIP-adapter a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:YixuanEvenXu__Llama-3-8B-HIP-adapter a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:Youliang__llama3-70b-lora-derta a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-70B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-70B ;
+    ml:restrictionLicense license:llama3 .
+
+model:abdoelsayed__llama2-13b-rankllama-teacher a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:abhayesian__lesswrong-hq-cpt-llama70b-r64 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-70B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-70B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:allenai__tulu-2-13b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:allenai__tulu-2-70b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-70b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-70b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:allenai__tulu-2-dpo-13b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:allenai__tulu-2-dpo-70b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:allenai__tulu-2-dpo-7b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:anon-9421__smb-structure-llama3-8b-curriculum a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:anon-9421__smb-structure-llama3-8b-multi-objective a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:aorogat__question-to-tagged-question-llama3-lora a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:armaniii__WIBA-Stance-V1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:bartowski__dolphin-2.9.1-llama-3-70b-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:bosonai__Higgs-Llama-3-70B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-70B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-70B ;
+    ml:restrictionLicense license:llama3 .
+
+model:casperhansen__llama-3.3-70b-instruct-awq a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:clembench-playpen__meta-llama-Llama-3.1-70B_playpen_SFT_DFINAL_llama a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:deepseek-ai__DeepSeek-R1-Distill-Llama-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:deepseek-ai__DeepSeek-R1-Distill-Qwen-14B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-14B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:deepseek-ai__DeepSeek-R1-Distill-Qwen-32B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-32B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:dfurman__Llama-2-13B-Instruct-v0.2 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:dfurman__Llama-2-70B-Instruct-v0.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:dhirajpatra__Llama-3.1-1B-Instruct-Mental-Health-Classification a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-1B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.2-1B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.2-1B ;
+    ml:restrictionLicense license:llama3.2 .
+
+model:dphn__Dolphin3.0-Llama3.1-8B-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:dphn__dolphin-2.9-llama3-8b-gguf a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:dphn__dolphin-2.9.1-llama-3-70b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:dphn__dolphin-2.9.1-llama-3-8b a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:ericflo__Llama-3.1-8B-ContinuedTraining a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:ernlavr__Llama-2-7b-hf-IDMGSP a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:facebook__layerskip-llama2-70B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:facebook__layerskip-llama2-7B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:gasolsun__DynamicRAG-7B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:gasolsun__DynamicRAG-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:georgesung__llama2_7b_chat_uncensored a ml:FoundationModel ;
+    ml:ancestorOf model:damerajee__Llamoe-test ;
+    ml:effectiveTier ml:UnknownTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:damerajee__Llamoe-test ;
+    ml:primaryFamily family:Llama .
+
+model:ggml-org__Llama-2-7B-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:google__gemma-1.1-2b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-1.1-7b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-7b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-2-27b a ml:FoundationModel ;
+    ml:ancestorOf model:google__gemma-2-27b-it,
+        model:google__shieldgemma-27b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:google__gemma-2-27b-it,
+        model:google__shieldgemma-27b ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-2-27b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2-27b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-2-2b a ml:FoundationModel ;
+    ml:ancestorOf model:google__gemma-2-2b-it,
+        model:google__shieldgemma-2b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:google__gemma-2-2b-it,
+        model:google__shieldgemma-2b ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-2-2b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2-2b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-2b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-3-12b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-3-12b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-3-1b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-3-1b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-3-27b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-3-27b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-7b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-7b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__shieldgemma-27b a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2-27b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__shieldgemma-2b a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2-2b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__shieldgemma-9b a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2-9b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Gemma .
+
+model:hanhainebula__llama3_1-8b-ft-msmarco a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:haoranxu__ALMA-13B-Pretrain a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:iamshnoo__alpaca-2-70b-english a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-70b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-70b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:iamshnoo__alpaca-2-70b-persian a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-70b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-70b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:jasperyeoh2__llama2-7b-backward-model a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:jhu-clsp__rank1-0.5b a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-0.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:jhu-clsp__rank1-1.5b a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-1.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:jhu-clsp__rank1-14b a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-14B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:jhu-clsp__rank1-3b a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-3B ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:Qwen__Qwen2.5-3B ;
+    ml:primaryFamily family:Qwen ;
+    ml:primaryRestriction model:Qwen__Qwen2.5-3B ;
+    ml:restrictionLicense license:qwen-research .
+
+model:jhu-clsp__rank1-7b a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:leochen085__SLIP-Llama a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-1B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:llm2ner__ToMMeR-Llama-3.1-8B_L5_R64 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:llm2ner__ToMMeR-Llama-3.2-3B_L1_R64 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-3B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.2-3B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.2-3B ;
+    ml:restrictionLicense license:llama3.2 .
+
+model:lmsys__vicuna-13b-v1.5 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:lucaswychan__Qwen2.5-0.5B-Reasoning-Embedding a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-0.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:lucaswychan__Qwen2.5-0.5B-checkpoint-400-Reasoning-Embedding a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-0.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:lxj285__dolphin-2.9.1-llama-3-70b-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-2-13b-chat-hf a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-2-70b-chat-hf a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.1-405B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-405B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.2-11B-Vision-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-11B-Vision ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.2-1B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-1B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.2-3B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-3B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-Guard-3-1B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-1B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-Guard-3-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:minionai__llama3-70b-wh_cove_thght_062024_halluc_rem_refusal_runpod_rename a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:mistralai__Mathstral-7B-v0.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mistral-7B-Instruct-v0.3 a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.3 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mistral-7B-v0.3 a ml:FoundationModel ;
+    ml:ancestorOf model:mistralai__Mistral-7B-Instruct-v0.3,
+        model:oldman-dev__tis-v2.2-passage-reranker ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:mistralai__Mistral-7B-Instruct-v0.3,
+        model:oldman-dev__tis-v2.2-passage-reranker ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mistral-Nemo-Base-2407 a ml:FoundationModel ;
+    ml:ancestorOf model:mistralai__Mistral-Nemo-Instruct-2407,
+        model:nvidia__Mistral-NeMo-Minitron-8B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:mistralai__Mistral-Nemo-Instruct-2407,
+        model:nvidia__Mistral-NeMo-Minitron-8B-Base ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mistral-Nemo-Instruct-2407 a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-Nemo-Base-2407 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mistral-Small-24B-Instruct-2501 a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-Small-24B-Base-2501 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mixtral-8x22B-Instruct-v0.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mixtral-8x22B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:mistralai__Mixtral-8x7B-Instruct-v0.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mixtral-8x7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:musfiqdehan__Llama-2-7b-ft-mt-Bengali-to-English-sm a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:namesarnav__llama-3.2-1B-NER-timex-v2 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-1B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:niting3c__llama-2-7b-hf-zero-shot-prompt a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:nvidia__Mistral-NeMo-Minitron-8B-Base a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-Nemo-Base-2407 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:oldman-dev__tis-v2.2-passage-reranker a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.3 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:openchat__openchat-3.5-0106 a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:openchat__openchat-3.6-8b-20240522 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:partex-nv__Llama-3.1-8B-VaaniSetu-EN2PA a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:pkbiswas__Llama-3-8B-Summarization-QLoRa a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:pkbiswas__Llama-3.1-8B-Summarization-QLoRa a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:pykale__llama-2-13b-ocr a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:reasonir__ReasonIR-8B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:richardyoung__CardioEmbed-Qwen2.5-0.5B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-0.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:rishitdass__Youtube-Video-Summarizer a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:rocker417__llama-3.2-3B-for-ner a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.2-3B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:roleplaiapp__Llama-3.3-70B-Instruct-Q4_K_M-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-70B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-70B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:saraprice__llama2-7B-backdoor-DEPLOYMENT a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:sarch7040__llama3-8B-sanskrit-english a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:sorenmulli__dano-llama-7b-0.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:svenschwieger__llama-70b-contract-finetuned a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:swapnilbp__llama_tweet_ptune a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:tanatapanun__Meta-Llama-3-8B-Notechat-32r-0.1train-dataset-3-epochs-new-prompt a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:teknium__OpenHermes-2.5-Mistral-7B a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Mistral .
+
+model:tensorblock__Llama-2-13b-hf-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:unsloth__Meta-Llama-3.1-70B-bnb-4bit a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:unsloth__llama-3-8b-bnb-4bit a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:vllm-project__llama_tweet_ptune a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:windows001__claude_4.5_on_free_beta_1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-70b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:wuyuwu__Qwen3-4B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen3-4B-Base ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Qwen .
+
+model:yuriachermann__My_AGI_llama_2_7B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:yuriachermann__Not-so-bright-AGI-Llama3-8B-Guanaco-v1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:DeepMount00__Llama-3-8b-Ita a ml:DerivedModel ;
+    ml:ancestorOf model:anakin87__Llama-3-8b-ita-ties ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:anakin87__Llama-3-8b-ita-ties ;
+    ml:primaryFamily family:Llama .
+
+model:HuggingFaceH4__zephyr-7b-beta a ml:DerivedModel ;
+    ml:ancestorOf model:TheBloke__zephyr-7B-beta-GGUF ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:TheBloke__zephyr-7B-beta-GGUF ;
+    ml:primaryFamily family:Mistral .
+
+model:HuggingFaceH4__zephyr-7b-gemma-sft-v0.1 a ml:DerivedModel ;
+    ml:ancestorOf model:HuggingFaceH4__zephyr-7b-gemma-v0.1 ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-7b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:HuggingFaceH4__zephyr-7b-gemma-v0.1 ;
+    ml:primaryFamily family:Gemma .
+
+model:HuggingFaceH4__zephyr-7b-gemma-v0.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:HuggingFaceH4__zephyr-7b-gemma-sft-v0.1,
+        model:google__gemma-7b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:indirectlyTrainedOn dataset:HuggingFaceH4__deita-10k-v0-sft ;
+    ml:primaryFamily family:Gemma .
+
+model:OpenGVLab__InternViT-6B-448px-V1-0 a ml:DerivedModel ;
+    ml:ancestorOf model:OpenGVLab__InternVL-Chat-V1-1 ;
+    ml:belongsToFamily family:Other ;
+    ml:descendsFrom model:OpenGVLab__InternViT-6B-224px ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:OpenGVLab__InternVL-Chat-V1-1 ;
+    ml:indirectlyTrainedOn dataset:conceptual_captions,
+        dataset:kakaobrain__coyo-700m,
+        dataset:laion__laion-coco,
+        dataset:laion__laion2B-en,
+        dataset:laion__laion2B-multi,
+        dataset:wanng__wukong100m ;
+    ml:primaryFamily family:Other .
+
+model:PKU-Alignment__ProgressGym-HistLlama3-70B-C013-pretrain-v0.1 a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-2.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-2.1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-70B ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-70B ;
+    ml:restrictionLicense license:llama3 .
+
+model:Qwen__Qwen2.5-32B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:open-thoughts__OpenThinker-32B ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-32B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:open-thoughts__OpenThinker-32B ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-7B-Instruct-AWQ a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B,
+        model:Qwen__Qwen2.5-7B-Instruct ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-7B-Instruct-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B,
+        model:Qwen__Qwen2.5-7B-Instruct ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-1.5B a ml:DerivedModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-Coder-1.5B-Instruct ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-1.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-Coder-1.5B-Instruct ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-1.5B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-1.5B,
+        model:Qwen__Qwen2.5-Coder-1.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-14B a ml:DerivedModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-Coder-14B-Instruct ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-14B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-Coder-14B-Instruct ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-14B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-14B,
+        model:Qwen__Qwen2.5-Coder-14B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-32B a ml:DerivedModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-Coder-32B-Instruct ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-32B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-Coder-32B-Instruct ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-32B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-32B,
+        model:Qwen__Qwen2.5-Coder-32B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Math-1.5B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-1.5B,
+        model:Qwen__Qwen2.5-Math-1.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Math-7B-Instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B,
+        model:Qwen__Qwen2.5-Math-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-4B-Base a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen3-4B,
+        model:Qwen__Qwen3-Embedding-4B,
+        model:wuyuwu__Qwen3-4B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen3-4B,
+        model:Qwen__Qwen3-Embedding-4B,
+        model:wuyuwu__Qwen3-4B ;
+    ml:primaryFamily family:Qwen .
+
+model:Sao10K__L3.1-70B-Euryale-v2.2 a ml:FoundationModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0 ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0 ;
+    ml:primaryFamily family:Other .
+
+model:TheBloke__Llama-2-7B-Chat-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-chat-hf,
+        model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__Mistral-7B-Instruct-v0.1-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-Instruct-v0.1,
+        model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Mistral .
+
+model:TheBloke__zephyr-7B-beta-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:HuggingFaceH4__zephyr-7b-beta,
+        model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:indirectlyTrainedOn dataset:HuggingFaceH4__ultrachat_200k,
+        dataset:HuggingFaceH4__ultrafeedback_binarized ;
+    ml:primaryFamily family:Mistral .
+
+model:bartowski__Meta-Llama-3.1-8B-Instruct-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Llama-3.1-8B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Llama .
+
+model:bartowski__gemma-2-9b-it-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2-9b,
+        model:google__gemma-2-9b-it ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Gemma .
+
+model:codellama__CodeLlama-13b-Instruct-hf a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:codellama__CodeLlama-13b-hf,
+        model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Llama .
+
+model:codellama__CodeLlama-13b-hf a ml:DerivedModel ;
+    ml:ancestorOf model:codellama__CodeLlama-13b-Instruct-hf ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:codellama__CodeLlama-13b-Instruct-hf ;
+    ml:primaryFamily family:Llama .
+
+model:deepseek-ai__DeepSeek-R1-Distill-Llama-70B a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-70B ;
+    ml:restrictionLicense license:llama3.1,
+        license:llama3.3 .
+
+model:deepseek-ai__DeepSeek-R1-Distill-Qwen-1.5B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-1.5B,
+        model:Qwen__Qwen2.5-Math-1.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:deepseek-ai__DeepSeek-R1-Distill-Qwen-7B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B,
+        model:Qwen__Qwen2.5-Math-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:ggml-org__gemma-3-4b-it-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-3-4b-it,
+        model:google__gemma-3-4b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-2-9b-it a ml:DerivedModel ;
+    ml:ancestorOf model:bartowski__gemma-2-9b-it-GGUF ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-2-9b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:bartowski__gemma-2-9b-it-GGUF ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-3-4b-it a ml:DerivedModel ;
+    ml:ancestorOf model:ggml-org__gemma-3-4b-it-GGUF ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-3-4b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:ggml-org__gemma-3-4b-it-GGUF ;
+    ml:primaryFamily family:Gemma .
+
+model:google__medgemma-4b-it a ml:DerivedModel ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-3-4b-pt,
+        model:google__medgemma-4b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Gemma .
+
+model:google__medgemma-4b-pt a ml:DerivedModel ;
+    ml:ancestorOf model:google__medgemma-4b-it ;
+    ml:belongsToFamily family:Gemma ;
+    ml:descendsFrom model:google__gemma-3-4b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:google__medgemma-4b-it ;
+    ml:primaryFamily family:Gemma .
+
+model:intfloat__e5-mistral-7b-instruct a ml:DerivedModel ;
+    ml:ancestorOf model:Salesforce__SFR-Embedding-Mistral ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Salesforce__SFR-Embedding-Mistral ;
+    ml:primaryFamily family:Mistral .
+
+model:llava-hf__llava-1.5-7b-hf a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:lmsys__vicuna-7b-v1.5,
+        model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Llama .
+
+model:lmsys__vicuna-7b-v1.5 a ml:DerivedModel ;
+    ml:ancestorOf model:llava-hf__llava-1.5-7b-hf ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:llava-hf__llava-1.5-7b-hf ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-2-7b-chat-hf a ml:DerivedModel ;
+    ml:ancestorOf model:TheBloke__Llama-2-7B-Chat-GGUF ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:TheBloke__Llama-2-7B-Chat-GGUF ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.1-70B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:nvidia__Llama-3.1-Nemotron-70B-Instruct-HF ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:nvidia__Llama-3.1-Nemotron-70B-Instruct-HF ;
+    ml:primaryFamily family:Llama .
+
+model:mistralai__Mistral-7B-Instruct-v0.1 a ml:DerivedModel ;
+    ml:ancestorOf model:TheBloke__Mistral-7B-Instruct-v0.1-GGUF ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:TheBloke__Mistral-7B-Instruct-v0.1-GGUF ;
+    ml:primaryFamily family:Mistral .
+
+model:mlabonne__Meta-Llama-3.1-8B-Instruct-abliterated a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Llama-3.1-8B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Llama .
+
+model:nvidia__Llama-3.1-Nemotron-70B-Instruct-HF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.1-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Llama .
+
+model:open-thoughts__OpenThinker-32B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-32B,
+        model:Qwen__Qwen2.5-32B-Instruct ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:open-thoughts__OpenThinker-7B a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B,
+        model:Qwen__Qwen2.5-7B-Instruct ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Qwen .
+
+model:rinna__llama-3-youko-70b a ml:DerivedModel ;
+    ml:ancestorOf model:rinna__llama-3-youko-70b-instruct ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:rinna__llama-3-youko-70b-instruct ;
+    ml:primaryFamily family:Llama .
+
+model:rinna__llama-3-youko-8b a ml:DerivedModel ;
+    ml:ancestorOf model:rinna__llama-3-youko-8b-instruct ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:rinna__llama-3-youko-8b-instruct ;
+    ml:primaryFamily family:Llama .
+
+model:syzymon__long_llama_code_7b_instruct a ml:FoundationModel ;
+    ml:ancestorOf model:damerajee__Llamoe-test ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:damerajee__Llamoe-test ;
+    ml:primaryFamily family:Llama .
+
+model:DevQuasar-5__coma-7B-v0.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__CodeLlama-7b-hf,
+        model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:primaryFamily family:Llama .
+
+model:ForSureTesterSim__Llama-3.1-8B-SLERP-0.5 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Llama-3.1-8B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Llama-3.1-8B-Instruct ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B ;
+    ml:restrictionLicense license:llama3.1 .
+
+model:Qwen__Qwen2.5-3B a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-3B-Instruct,
+        model:jhu-clsp__rank1-3b ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-3B-Instruct,
+        model:jhu-clsp__rank1-3b ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-7B a ml:DerivedModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-Coder-7B-Instruct,
+        model:Qwen__Qwen2.5-Coder-7B-Instruct-GGUF ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-Coder-7B-Instruct ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-7B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-Coder-7B-Instruct-GGUF ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B,
+        model:Qwen__Qwen2.5-Coder-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-Coder-7B-Instruct-GGUF ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Coder-7B-Instruct-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B,
+        model:Qwen__Qwen2.5-Coder-7B,
+        model:Qwen__Qwen2.5-Coder-7B-Instruct ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 3 ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Math-1.5B a ml:DerivedModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-Math-1.5B-Instruct,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-1.5B ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-1.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-Math-1.5B-Instruct,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-1.5B ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-Math-7B a ml:DerivedModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-Math-7B-Instruct,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-7B ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-Math-7B-Instruct,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-7B ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen3-0.6B-Base a ml:FoundationModel ;
+    ml:ancestorOf model:BidirLM__BidirLM-0.6B-Base,
+        model:Qwen__Qwen3-0.6B,
+        model:Qwen__Qwen3-Embedding-0.6B,
+        model:Qwen__Qwen3-Reranker-0.6B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:BidirLM__BidirLM-0.6B-Base,
+        model:Qwen__Qwen3-0.6B,
+        model:Qwen__Qwen3-Embedding-0.6B,
+        model:Qwen__Qwen3-Reranker-0.6B ;
+    ml:primaryFamily family:Qwen .
+
+model:ReliableAI__Llama-2-13B-DPO-Toxicity a ml:FoundationModel ;
+    ml:ancestorOf model:wotsmun__mergekit-task_arithmetic-ucgbcqj,
+        model:wotsmun__mergekit-ties-pzsxkqs ;
+    ml:effectiveTier ml:UnknownTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:wotsmun__mergekit-task_arithmetic-ucgbcqj,
+        model:wotsmun__mergekit-ties-pzsxkqs ;
+    ml:primaryFamily family:Llama .
+
+model:Salesforce__SFR-Embedding-Mistral a ml:DerivedModel ;
+    ml:belongsToFamily family:Mistral ;
+    ml:descendsFrom model:intfloat__e5-mistral-7b-instruct,
+        model:mistralai__Mistral-7B-v0.1 ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 2 ;
+    ml:primaryFamily family:Mistral .
+
+model:Sao10K__70B-L3.3-Cirrus-x1 a ml:DerivedModel ;
+    ml:ancestorOf model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:primaryFamily family:Llama .
+
+model:TheBloke__CodeLlama-7B-Instruct-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:codellama__CodeLlama-7b-Instruct-hf,
+        model:codellama__CodeLlama-7b-hf,
+        model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 3 ;
+    ml:primaryFamily family:Llama .
+
+model:google__gemma-2-9b a ml:FoundationModel ;
+    ml:ancestorOf model:BAAI__bge-multilingual-gemma2,
+        model:bartowski__gemma-2-9b-it-GGUF,
+        model:google__gemma-2-9b-it,
+        model:google__shieldgemma-9b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:BAAI__bge-multilingual-gemma2,
+        model:google__gemma-2-9b-it,
+        model:google__shieldgemma-9b ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-3-1b-pt a ml:FoundationModel ;
+    ml:ancestorOf model:BidirLM__BidirLM-1B-Base,
+        model:google__gemma-3-1b-it ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:BidirLM__BidirLM-1B-Base,
+        model:google__gemma-3-1b-it ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-3-4b-pt a ml:FoundationModel ;
+    ml:ancestorOf model:ggml-org__gemma-3-4b-it-GGUF,
+        model:google__gemma-3-4b-it,
+        model:google__medgemma-4b-it,
+        model:google__medgemma-4b-pt ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:google__gemma-3-4b-it,
+        model:google__medgemma-4b-pt ;
+    ml:primaryFamily family:Gemma .
+
+model:google__gemma-7b a ml:FoundationModel ;
+    ml:ancestorOf model:HuggingFaceH4__zephyr-7b-gemma-sft-v0.1,
+        model:HuggingFaceH4__zephyr-7b-gemma-v0.1,
+        model:google__gemma-1.1-7b-it,
+        model:google__gemma-7b-it ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:HuggingFaceH4__zephyr-7b-gemma-sft-v0.1,
+        model:google__gemma-1.1-7b-it,
+        model:google__gemma-7b-it ;
+    ml:primaryFamily family:Gemma .
+
+model:hitachi-nlp__Llama-3.1-70B-FLDx2 a ml:FoundationModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:effectiveTier ml:UnknownTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:primaryFamily family:Llama .
+
+model:swap-uniba__LLaMAntino-3-ANITA-8B-Inst-DPO-ITA a ml:DerivedModel ;
+    ml:ancestorOf model:anakin87__Llama-3-8b-ita-ties ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B,
+        model:meta-llama__Meta-Llama-3-8B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:anakin87__Llama-3-8b-ita-ties ;
+    ml:primaryFamily family:Llama .
+
+model:togethercomputer__LLaMA-2-7B-32K a ml:DerivedModel ;
+    ml:ancestorOf model:damerajee__Llamoe-test ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:damerajee__Llamoe-test ;
+    ml:primaryFamily family:Llama .
+
+model:OpenGVLab__InternVL-Chat-V1-1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama,
+        family:Other ;
+    ml:descendsFrom model:OpenGVLab__InternViT-6B-224px,
+        model:OpenGVLab__InternViT-6B-448px-V1-0,
+        model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:indirectlyTrainedOn dataset:conceptual_captions,
+        dataset:kakaobrain__coyo-700m,
+        dataset:laion__laion-coco,
+        dataset:laion__laion2B-en,
+        dataset:laion__laion2B-multi,
+        dataset:wanng__wukong100m ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:Qwen__Qwen2.5-0.5B a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-0.5B-Instruct,
+        model:jhu-clsp__rank1-0.5b,
+        model:lucaswychan__Qwen2.5-0.5B-Reasoning-Embedding,
+        model:lucaswychan__Qwen2.5-0.5B-checkpoint-400-Reasoning-Embedding,
+        model:richardyoung__CardioEmbed-Qwen2.5-0.5B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-0.5B-Instruct,
+        model:jhu-clsp__rank1-0.5b,
+        model:lucaswychan__Qwen2.5-0.5B-Reasoning-Embedding,
+        model:lucaswychan__Qwen2.5-0.5B-checkpoint-400-Reasoning-Embedding,
+        model:richardyoung__CardioEmbed-Qwen2.5-0.5B ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-14B a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-14B-Instruct,
+        model:Qwen__Qwen2.5-Coder-14B,
+        model:Qwen__Qwen2.5-Coder-14B-Instruct,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-14B,
+        model:jhu-clsp__rank1-14b ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-14B-Instruct,
+        model:Qwen__Qwen2.5-Coder-14B,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-14B,
+        model:jhu-clsp__rank1-14b ;
+    ml:primaryFamily family:Qwen .
+
+model:Qwen__Qwen2.5-7B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-7B-Instruct-AWQ,
+        model:Qwen__Qwen2.5-7B-Instruct-GGUF,
+        model:open-thoughts__OpenThinker-7B ;
+    ml:belongsToFamily family:Qwen ;
+    ml:descendsFrom model:Qwen__Qwen2.5-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-7B-Instruct-AWQ,
+        model:Qwen__Qwen2.5-7B-Instruct-GGUF,
+        model:open-thoughts__OpenThinker-7B ;
+    ml:primaryFamily family:Qwen .
+
+model:codellama__CodeLlama-7b-Python-hf a ml:DerivedModel ;
+    ml:ancestorOf model:yrju__CodeLlaMa-7B-dare-ties ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:codellama__CodeLlama-7b-hf,
+        model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:yrju__CodeLlaMa-7B-dare-ties ;
+    ml:primaryFamily family:Llama .
+
+model:google__gemma-2b a ml:FoundationModel ;
+    ml:ancestorOf model:BAAI__bge-reranker-v2-gemma,
+        model:google__gemma-1.1-2b-it,
+        model:google__gemma-2b-it ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:BAAI__bge-reranker-v2-gemma,
+        model:google__gemma-1.1-2b-it,
+        model:google__gemma-2b-it ;
+    ml:primaryFamily family:Gemma .
+
+model:matrixportalx__TurkLlama-Mix-Dare_Ties-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Meta-Llama-3-8B,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Meta-Llama-3-8B,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1 ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3,
+        license:llama3.1 .
+
+model:matrixportalx__TurkLlama-Mix-v2-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Meta-Llama-3-8B,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Meta-Llama-3-8B,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1 ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-3.1-8B,
+        model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3,
+        license:llama3.1 .
+
+model:meta-llama__Meta-Llama-3-8B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:anakin87__Llama-3-8b-ita-ties,
+        model:rinna__llama-3-youko-8b-instruct,
+        model:swap-uniba__LLaMAntino-3-ANITA-8B-Inst-DPO-ITA ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:rinna__llama-3-youko-8b-instruct,
+        model:swap-uniba__LLaMAntino-3-ANITA-8B-Inst-DPO-ITA ;
+    ml:primaryFamily family:Llama .
+
+model:ytu-ce-cosmos__Turkish-Llama-8b-DPO-v0.1 a ml:DerivedModel ;
+    ml:ancestorOf model:matrixportalx__Turkish-Llama3-8B-Merged-GGUF ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:matrixportalx__Turkish-Llama3-8B-Merged-GGUF ;
+    ml:primaryFamily family:Llama .
+
+model:152334H__miqu-1-70b-sf a ml:FoundationModel ;
+    ml:ancestorOf model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.0bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.5bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_6.0bpw ;
+    ml:effectiveTier ml:UnknownTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.0bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.5bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_6.0bpw ;
+    ml:primaryFamily family:Other .
+
+model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.0bpw a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama,
+        family:Other ;
+    ml:descendsFrom model:152334H__miqu-1-70b-sf,
+        model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:restrictionLicense license:llama2 ;
+    ml:unknownLicenseAncestor model:152334H__miqu-1-70b-sf .
+
+model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.5bpw a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama,
+        family:Other ;
+    ml:descendsFrom model:152334H__miqu-1-70b-sf,
+        model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:restrictionLicense license:llama2 ;
+    ml:unknownLicenseAncestor model:152334H__miqu-1-70b-sf .
+
+model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_6.0bpw a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama,
+        family:Other ;
+    ml:descendsFrom model:152334H__miqu-1-70b-sf,
+        model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-70b-hf,
+        model:sophosympatheia__Midnight-Rose-70B-v2.0.3 ;
+    ml:restrictionLicense license:llama2 ;
+    ml:unknownLicenseAncestor model:152334H__miqu-1-70b-sf .
+
+model:Bllossom__llama-3-Korean-Bllossom-70B a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:primaryFamily family:Llama .
+
+model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.1 a ml:DerivedModel ;
+    ml:ancestorOf model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.0,
+        model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 3 ;
+    ml:hasDerivedModel model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:indirectlyTrainedOn dataset:Epiculous__SynthRP-Gens-v1.1-Filtered-n-Cleaned,
+        dataset:Epiculous__Synthstruct-Gens-v1.1-Filtered-n-Cleaned,
+        dataset:Gryphe__ChatGPT-4o-Writing-Prompts,
+        dataset:Gryphe__Sonnet3.5-Charcard-Roleplay,
+        dataset:Gryphe__Sonnet3.5-SlimOrcaDedupCleaned,
+        dataset:Nopm__Opus_WritingStruct,
+        dataset:allura-org__Celeste-1.x-data-mixture,
+        dataset:anthracite-org__kalo-opus-instruct-22k-no-refusal,
+        dataset:cognitivecomputations__dolphin-2.9.3,
+        dataset:nothingiisreal__Reddit-Dirty-And-WritingPrompts ;
+    ml:primaryFamily family:Llama .
+
+model:PKU-Baichuan-MLSystemLab__Llama3-PBM-Nova-70B a ml:FoundationModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:primaryFamily family:Llama .
+
+model:Qwen__Qwen2.5-32B a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__QwQ-32B,
+        model:Qwen__Qwen2.5-32B-Instruct,
+        model:Qwen__Qwen2.5-Coder-32B,
+        model:Qwen__Qwen2.5-Coder-32B-Instruct,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-32B,
+        model:open-thoughts__OpenThinker-32B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__QwQ-32B,
+        model:Qwen__Qwen2.5-32B-Instruct,
+        model:Qwen__Qwen2.5-Coder-32B,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-32B ;
+    ml:primaryFamily family:Qwen .
+
+model:Sao10K__L3.3-70B-Euryale-v2.3 a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-2.1,
+        model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-2.1,
+        model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:primaryFamily family:Llama .
+
+model:WhiteRabbitNeo__Llama-3.1-WhiteRabbitNeo-2-70B a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:primaryFamily family:Llama .
+
+model:allenai__Llama-3.1-Tulu-3-70B a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:allenai__Llama-3.1-Tulu-3-70B-DPO,
+        model:allenai__Llama-3.1-Tulu-3-70B-SFT,
+        model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 3 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0 ;
+    ml:indirectlyTrainedOn dataset:allenai__llama-3.1-tulu-3-70B-preference-mixture,
+        dataset:allenai__tulu-3-sft-mixture ;
+    ml:primaryFamily family:Llama .
+
+model:allenai__Llama-3.1-Tulu-3-70B-DPO a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:allenai__Llama-3.1-Tulu-3-70B ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:allenai__Llama-3.1-Tulu-3-70B-SFT,
+        model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:allenai__Llama-3.1-Tulu-3-70B ;
+    ml:indirectlyTrainedOn dataset:allenai__tulu-3-sft-mixture ;
+    ml:primaryFamily family:Llama .
+
+model:allenai__Llama-3.1-Tulu-3-70B-SFT a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:allenai__Llama-3.1-Tulu-3-70B,
+        model:allenai__Llama-3.1-Tulu-3-70B-DPO ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:allenai__Llama-3.1-Tulu-3-70B-DPO ;
+    ml:primaryFamily family:Llama .
+
+model:codellama__CodeLlama-7b-Instruct-hf a ml:DerivedModel ;
+    ml:ancestorOf model:TheBloke__CodeLlama-7B-Instruct-GGUF,
+        model:yrju__CodeLlaMa-7B-dare-ties ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:codellama__CodeLlama-7b-hf,
+        model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:TheBloke__CodeLlama-7B-Instruct-GGUF,
+        model:yrju__CodeLlaMa-7B-dare-ties ;
+    ml:primaryFamily family:Llama .
+
+model:matrixportalx__Turkish-Llama3-8B-Merged-GGUF a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-DPO-v0.1,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 3 ;
+    ml:potentiallyRestrictedBy model:meta-llama__Meta-Llama-3-8B,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-DPO-v0.1,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1 ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Meta-Llama-3-8B ;
+    ml:restrictionLicense license:llama3 .
+
+model:meta-llama__Llama-3.1-8B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:ForSureTesterSim__Llama-3.1-8B-SLERP-0.5,
+        model:bartowski__Meta-Llama-3.1-8B-Instruct-GGUF,
+        model:mlabonne__Meta-Llama-3.1-8B-Instruct-abliterated ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:ForSureTesterSim__Llama-3.1-8B-SLERP-0.5,
+        model:bartowski__Meta-Llama-3.1-8B-Instruct-GGUF,
+        model:mlabonne__Meta-Llama-3.1-8B-Instruct-abliterated ;
+    ml:primaryFamily family:Llama .
+
+model:rinna__llama-3-youko-70b-instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B,
+        model:meta-llama__Meta-Llama-3-70B-Instruct,
+        model:rinna__llama-3-youko-70b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:indirectlyTrainedOn dataset:EleutherAI__pile,
+        dataset:cc100,
+        dataset:mc4,
+        dataset:oscar-corpus__colossal-oscar-1.0,
+        dataset:wikipedia ;
+    ml:primaryFamily family:Llama .
+
+model:rinna__llama-3-youko-8b-instruct a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B,
+        model:meta-llama__Meta-Llama-3-8B-Instruct,
+        model:rinna__llama-3-youko-8b ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:indirectlyTrainedOn dataset:EleutherAI__pile,
+        dataset:cc100,
+        dataset:mc4,
+        dataset:oscar-corpus__colossal-oscar-1.0,
+        dataset:wikipedia ;
+    ml:primaryFamily family:Llama .
+
+model:tokyotech-llm__Llama-3.1-Swallow-70B-v0.1 a ml:FoundationModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:primaryFamily family:Llama .
+
+model:wotsmun__mergekit-task_arithmetic-ucgbcqj a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:ReliableAI__Llama-2-13B-DPO-Toxicity,
+        model:ReliableAI__UCCIX-Llama2-13B,
+        model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:indirectlyTrainedOn dataset:ReliableAI__Irish-Text-Collection ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 ;
+    ml:unknownLicenseAncestor model:ReliableAI__Llama-2-13B-DPO-Toxicity .
+
+model:wotsmun__mergekit-ties-pzsxkqs a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:ReliableAI__Llama-2-13B-DPO-Toxicity,
+        model:ReliableAI__UCCIX-Llama2-13B,
+        model:meta-llama__Llama-2-13b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:indirectlyTrainedOn dataset:ReliableAI__Irish-Text-Collection ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-13b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-13b-hf ;
+    ml:restrictionLicense license:llama2 ;
+    ml:unknownLicenseAncestor model:ReliableAI__Llama-2-13B-DPO-Toxicity .
+
+model:yentinglin__Llama-3-Taiwan-70B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:primaryFamily family:Llama .
+
+model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.0 a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-2.1,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.1,
+        model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-2.1,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.1 ;
+    ml:primaryFamily family:Llama .
+
+model:Qwen__Qwen2.5-1.5B a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-1.5B-Instruct,
+        model:Qwen__Qwen2.5-Coder-1.5B,
+        model:Qwen__Qwen2.5-Coder-1.5B-Instruct,
+        model:Qwen__Qwen2.5-Math-1.5B,
+        model:Qwen__Qwen2.5-Math-1.5B-Instruct,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-1.5B,
+        model:jhu-clsp__rank1-1.5b ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-1.5B-Instruct,
+        model:Qwen__Qwen2.5-Coder-1.5B,
+        model:Qwen__Qwen2.5-Math-1.5B,
+        model:jhu-clsp__rank1-1.5b ;
+    ml:primaryFamily family:Qwen .
+
+model:TsinghuaC3I__Llama-3-70B-UltraMedical a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B,
+        model:meta-llama__Meta-Llama-3-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1 ;
+    ml:primaryFamily family:Llama .
+
+model:anakin87__Llama-3-8b-ita-ties a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:DeepMount00__Llama-3-8b-Ita,
+        model:meta-llama__Meta-Llama-3-8B,
+        model:meta-llama__Meta-Llama-3-8B-Instruct,
+        model:swap-uniba__LLaMAntino-3-ANITA-8B-Inst-DPO-ITA ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 3 ;
+    ml:indirectlyTrainedOn dataset:Chat-Error__wizard_alpaca_dolly_orca,
+        dataset:DeepMount00__llm_ita_ultra,
+        dataset:gsarti__clean_mc4_it,
+        dataset:mlabonne__orpo-dpo-mix-40k ;
+    ml:primaryFamily family:Llama .
+
+model:codellama__CodeLlama-7b-hf a ml:DerivedModel ;
+    ml:ancestorOf model:TheBloke__CodeLlama-7B-Instruct-GGUF,
+        model:codellama__CodeLlama-7b-Instruct-hf,
+        model:codellama__CodeLlama-7b-Python-hf,
+        model:yrju__CodeLlaMa-7B-dare-ties ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:codellama__CodeLlama-7b-Instruct-hf,
+        model:codellama__CodeLlama-7b-Python-hf ;
+    ml:primaryFamily family:Llama .
+
+model:yrju__CodeLlaMa-7B-dare-ties a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:codellama__CodeLlama-7b-Instruct-hf,
+        model:codellama__CodeLlama-7b-Python-hf,
+        model:codellama__CodeLlama-7b-hf,
+        model:meta-llama__Llama-2-7b-hf ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 3 ;
+    ml:potentiallyRestrictedBy model:codellama__CodeLlama-7b-Instruct-hf,
+        model:codellama__CodeLlama-7b-Python-hf,
+        model:codellama__CodeLlama-7b-hf,
+        model:meta-llama__Llama-2-7b-hf ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf ;
+    ml:restrictionLicense license:llama2 .
+
+model:damerajee__Llamoe-test a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:georgesung__llama2_7b_chat_uncensored,
+        model:meta-llama__Llama-2-7b-hf,
+        model:syzymon__long_llama_code_7b_instruct,
+        model:togethercomputer__LLaMA-2-7B-32K ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 2 ;
+    ml:indirectlyTrainedOn dataset:georgesung__wizard_vicuna_70k_unfiltered ;
+    ml:potentiallyRestrictedBy model:meta-llama__Llama-2-7b-hf,
+        model:syzymon__long_llama_code_7b_instruct,
+        model:togethercomputer__LLaMA-2-7B-32K ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:meta-llama__Llama-2-7b-hf,
+        model:syzymon__long_llama_code_7b_instruct ;
+    ml:restrictionLicense license:llama2 ;
+    ml:unknownLicenseAncestor model:georgesung__llama2_7b_chat_uncensored .
+
+model:meta-llama__Llama-3.2-3B a ml:FoundationModel ;
+    ml:ancestorOf model:McGill-NLP__LLM2Vec-Gen-Llama32-3B,
+        model:llm2ner__ToMMeR-Llama-3.2-3B_L1_R64,
+        model:meta-llama__Llama-3.2-3B-Instruct,
+        model:rocker417__llama-3.2-3B-for-ner ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:McGill-NLP__LLM2Vec-Gen-Llama32-3B,
+        model:llm2ner__ToMMeR-Llama-3.2-3B_L1_R64,
+        model:meta-llama__Llama-3.2-3B-Instruct,
+        model:rocker417__llama-3.2-3B-for-ner ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Meta-Llama-3-70B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1,
+        model:TsinghuaC3I__Llama-3-70B-UltraMedical,
+        model:rinna__llama-3-youko-70b-instruct ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:TsinghuaC3I__Llama-3-70B-UltraMedical,
+        model:rinna__llama-3-youko-70b-instruct ;
+    ml:primaryFamily family:Llama .
+
+model:sophosympatheia__Midnight-Rose-70B-v2.0.3 a ml:FoundationModel ;
+    ml:ancestorOf model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.0bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.5bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_6.0bpw ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.0bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.5bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_6.0bpw ;
+    ml:primaryFamily family:Other .
+
+model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1 a ml:DerivedModel ;
+    ml:ancestorOf model:matrixportalx__TurkLlama-Mix-Dare_Ties-GGUF,
+        model:matrixportalx__TurkLlama-Mix-v2-GGUF,
+        model:matrixportalx__Turkish-Llama3-8B-Merged-GGUF,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-DPO-v0.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Meta-Llama-3-8B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:matrixportalx__TurkLlama-Mix-Dare_Ties-GGUF,
+        model:matrixportalx__TurkLlama-Mix-v2-GGUF,
+        model:matrixportalx__Turkish-Llama3-8B-Merged-GGUF,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-DPO-v0.1 ;
+    ml:primaryFamily family:Llama .
+
+model:Qwen__Qwen2.5-7B a ml:FoundationModel ;
+    ml:ancestorOf model:Qwen__Qwen2.5-7B-Instruct,
+        model:Qwen__Qwen2.5-7B-Instruct-AWQ,
+        model:Qwen__Qwen2.5-7B-Instruct-GGUF,
+        model:Qwen__Qwen2.5-Coder-7B,
+        model:Qwen__Qwen2.5-Coder-7B-Instruct,
+        model:Qwen__Qwen2.5-Coder-7B-Instruct-GGUF,
+        model:Qwen__Qwen2.5-Math-7B,
+        model:Qwen__Qwen2.5-Math-7B-Instruct,
+        model:deepseek-ai__DeepSeek-R1-Distill-Qwen-7B,
+        model:jhu-clsp__rank1-7b,
+        model:open-thoughts__OpenThinker-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Qwen__Qwen2.5-7B-Instruct,
+        model:Qwen__Qwen2.5-Coder-7B,
+        model:Qwen__Qwen2.5-Math-7B,
+        model:jhu-clsp__rank1-7b ;
+    ml:primaryFamily family:Qwen .
+
+model:meta-llama__Llama-3.2-1B a ml:FoundationModel ;
+    ml:ancestorOf model:KoichiYasuoka__Llama-3.2-1B-thai-ud-causal,
+        model:McGill-NLP__LLM2Vec-Gen-Llama32-1B,
+        model:dhirajpatra__Llama-3.1-1B-Instruct-Mental-Health-Classification,
+        model:leochen085__SLIP-Llama,
+        model:meta-llama__Llama-3.2-1B-Instruct,
+        model:meta-llama__Llama-Guard-3-1B,
+        model:namesarnav__llama-3.2-1B-NER-timex-v2 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:KoichiYasuoka__Llama-3.2-1B-thai-ud-causal,
+        model:McGill-NLP__LLM2Vec-Gen-Llama32-1B,
+        model:dhirajpatra__Llama-3.1-1B-Instruct-Mental-Health-Classification,
+        model:leochen085__SLIP-Llama,
+        model:meta-llama__Llama-3.2-1B-Instruct,
+        model:meta-llama__Llama-Guard-3-1B,
+        model:namesarnav__llama-3.2-1B-NER-timex-v2 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.3-70B-Instruct a ml:DerivedModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-2.1,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.0,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.1,
+        model:Sao10K__70B-L3.3-Cirrus-x1,
+        model:Sao10K__L3.3-70B-Euryale-v2.3,
+        model:deepseek-ai__DeepSeek-R1-Distill-Llama-70B,
+        model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:meta-llama__Llama-3.1-70B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 1 ;
+    ml:hasDerivedModel model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.0,
+        model:Sao10K__70B-L3.3-Cirrus-x1,
+        model:Sao10K__L3.3-70B-Euryale-v2.3,
+        model:deepseek-ai__DeepSeek-R1-Distill-Llama-70B,
+        model:sophosympatheia__Nova-Tempus-70B-v0.1 ;
+    ml:primaryFamily family:Llama .
+
+model:sophosympatheia__Nova-Tempus-70B-v0.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama,
+        family:Other ;
+    ml:descendsFrom model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.0,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.1,
+        model:Sao10K__70B-L3.3-Cirrus-x1,
+        model:Sao10K__L3.3-70B-Euryale-v2.3,
+        model:TheDrummer__Anubis-70B-v1,
+        model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 4 ;
+    ml:indirectlyTrainedOn dataset:Epiculous__SynthRP-Gens-v1.1-Filtered-n-Cleaned,
+        dataset:Epiculous__Synthstruct-Gens-v1.1-Filtered-n-Cleaned,
+        dataset:Gryphe__ChatGPT-4o-Writing-Prompts,
+        dataset:Gryphe__Sonnet3.5-Charcard-Roleplay,
+        dataset:Gryphe__Sonnet3.5-SlimOrcaDedupCleaned,
+        dataset:Nopm__Opus_WritingStruct,
+        dataset:allura-org__Celeste-1.x-data-mixture,
+        dataset:anthracite-org__kalo-opus-instruct-22k-no-refusal,
+        dataset:cognitivecomputations__dolphin-2.9.3,
+        dataset:nothingiisreal__Reddit-Dirty-And-WritingPrompts ;
+    ml:primaryFamily family:Llama ;
+    ml:unknownLicenseAncestor model:TheDrummer__Anubis-70B-v1 .
+
+model:mistralai__Mistral-7B-v0.1 a ml:FoundationModel ;
+    ml:ancestorOf model:HuggingFaceH4__mistral-7b-sft-beta,
+        model:HuggingFaceH4__zephyr-7b-alpha,
+        model:HuggingFaceH4__zephyr-7b-beta,
+        model:Intel__neural-chat-7b-v3-1,
+        model:NousResearch__Nous-Hermes-2-Mistral-7B-DPO,
+        model:Open-Orca__Mistral-7B-OpenOrca,
+        model:Salesforce__SFR-Embedding-Mistral,
+        model:TheBloke__Mistral-7B-Instruct-v0.1-GGUF,
+        model:TheBloke__zephyr-7B-beta-GGUF,
+        model:intfloat__e5-mistral-7b-instruct,
+        model:mistralai__Mathstral-7B-v0.1,
+        model:mistralai__Mistral-7B-Instruct-v0.1,
+        model:openchat__openchat-3.5-0106,
+        model:teknium__OpenHermes-2.5-Mistral-7B ;
+    ml:effectiveTier ml:PermissiveTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:HuggingFaceH4__mistral-7b-sft-beta,
+        model:HuggingFaceH4__zephyr-7b-alpha,
+        model:HuggingFaceH4__zephyr-7b-beta,
+        model:Intel__neural-chat-7b-v3-1,
+        model:NousResearch__Nous-Hermes-2-Mistral-7B-DPO,
+        model:Open-Orca__Mistral-7B-OpenOrca,
+        model:Salesforce__SFR-Embedding-Mistral,
+        model:intfloat__e5-mistral-7b-instruct,
+        model:mistralai__Mathstral-7B-v0.1,
+        model:mistralai__Mistral-7B-Instruct-v0.1,
+        model:openchat__openchat-3.5-0106,
+        model:teknium__OpenHermes-2.5-Mistral-7B ;
+    ml:primaryFamily family:Mistral .
+
+model:Blackroot__Mirai-70B-1.0 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama,
+        family:Other ;
+    ml:descendsFrom model:Bllossom__llama-3-Korean-Bllossom-70B,
+        model:PKU-Baichuan-MLSystemLab__Llama3-PBM-Nova-70B,
+        model:Sao10K__L3.1-70B-Euryale-v2.2,
+        model:TsinghuaC3I__Llama-3-70B-UltraMedical,
+        model:WhiteRabbitNeo__Llama-3.1-WhiteRabbitNeo-2-70B,
+        model:allenai__Llama-3.1-Tulu-3-70B,
+        model:allenai__Llama-3.1-Tulu-3-70B-DPO,
+        model:allenai__Llama-3.1-Tulu-3-70B-SFT,
+        model:hitachi-nlp__Llama-3.1-70B-FLDx2,
+        model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Meta-Llama-3-70B,
+        model:meta-llama__Meta-Llama-3-70B-Instruct,
+        model:tokyotech-llm__Llama-3.1-Swallow-70B-v0.1,
+        model:yentinglin__Llama-3-Taiwan-70B-Instruct ;
+    ml:effectiveTier ml:NonCommercialTier ;
+    ml:generation 4 ;
+    ml:indirectlyTrainedOn dataset:Setiaku__Stheno-3.4-Creative-2,
+        dataset:Setiaku__Stheno-v3.4-Instruct,
+        dataset:TsinghuaC3I__UltraMedical,
+        dataset:TsinghuaC3I__UltraMedical-Preference,
+        dataset:allenai__RLVR-GSM-MATH-IF-Mixed-Constraints,
+        dataset:allenai__llama-3.1-tulu-3-70B-preference-mixture,
+        dataset:allenai__tulu-3-sft-mixture ;
+    ml:potentiallyRestrictedBy model:Bllossom__llama-3-Korean-Bllossom-70B,
+        model:PKU-Baichuan-MLSystemLab__Llama3-PBM-Nova-70B,
+        model:Sao10K__L3.1-70B-Euryale-v2.2,
+        model:TsinghuaC3I__Llama-3-70B-UltraMedical,
+        model:WhiteRabbitNeo__Llama-3.1-WhiteRabbitNeo-2-70B,
+        model:allenai__Llama-3.1-Tulu-3-70B,
+        model:allenai__Llama-3.1-Tulu-3-70B-DPO,
+        model:allenai__Llama-3.1-Tulu-3-70B-SFT,
+        model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Meta-Llama-3-70B,
+        model:meta-llama__Meta-Llama-3-70B-Instruct,
+        model:tokyotech-llm__Llama-3.1-Swallow-70B-v0.1,
+        model:yentinglin__Llama-3-Taiwan-70B-Instruct ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:PKU-Baichuan-MLSystemLab__Llama3-PBM-Nova-70B,
+        model:Sao10K__L3.1-70B-Euryale-v2.2,
+        model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Meta-Llama-3-70B,
+        model:tokyotech-llm__Llama-3.1-Swallow-70B-v0.1 ;
+    ml:restrictionLicense license:cc-by-nc-4.0,
+        license:llama3,
+        license:llama3.1 ;
+    ml:unknownLicenseAncestor model:hitachi-nlp__Llama-3.1-70B-FLDx2 .
+
+model:Blackroot__Mirai-70B-2.1 a ml:DerivedModel ;
+    ml:belongsToFamily family:Llama ;
+    ml:descendsFrom model:Bllossom__llama-3-Korean-Bllossom-70B,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.0,
+        model:PKU-Alignment__ProgressGym-HistLlama3-70B-C013-pretrain-v0.1,
+        model:PKU-Baichuan-MLSystemLab__Llama3-PBM-Nova-70B,
+        model:Sao10K__L3.3-70B-Euryale-v2.3,
+        model:TsinghuaC3I__Llama-3-70B-UltraMedical,
+        model:WhiteRabbitNeo__Llama-3.1-WhiteRabbitNeo-2-70B,
+        model:hitachi-nlp__Llama-3.1-70B-FLDx2,
+        model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct,
+        model:meta-llama__Meta-Llama-3-70B,
+        model:meta-llama__Meta-Llama-3-70B-Instruct,
+        model:tokyotech-llm__Llama-3.1-Swallow-70B-v0.1,
+        model:yentinglin__Llama-3-Taiwan-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 3 ;
+    ml:indirectlyTrainedOn dataset:Epiculous__SynthRP-Gens-v1.1-Filtered-n-Cleaned,
+        dataset:Epiculous__Synthstruct-Gens-v1.1-Filtered-n-Cleaned,
+        dataset:Gryphe__ChatGPT-4o-Writing-Prompts,
+        dataset:Gryphe__Sonnet3.5-Charcard-Roleplay,
+        dataset:Gryphe__Sonnet3.5-SlimOrcaDedupCleaned,
+        dataset:Nopm__Opus_WritingStruct,
+        dataset:PKU-Alignment__ProgressGym-HistText,
+        dataset:TsinghuaC3I__UltraMedical,
+        dataset:TsinghuaC3I__UltraMedical-Preference,
+        dataset:allura-org__Celeste-1.x-data-mixture,
+        dataset:anthracite-org__kalo-opus-instruct-22k-no-refusal,
+        dataset:cognitivecomputations__dolphin-2.9.3,
+        dataset:nothingiisreal__Reddit-Dirty-And-WritingPrompts ;
+    ml:potentiallyRestrictedBy model:Bllossom__llama-3-Korean-Bllossom-70B,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.0,
+        model:PKU-Baichuan-MLSystemLab__Llama3-PBM-Nova-70B,
+        model:Sao10K__L3.3-70B-Euryale-v2.3,
+        model:TsinghuaC3I__Llama-3-70B-UltraMedical,
+        model:WhiteRabbitNeo__Llama-3.1-WhiteRabbitNeo-2-70B,
+        model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Llama-3.3-70B-Instruct,
+        model:meta-llama__Meta-Llama-3-70B,
+        model:meta-llama__Meta-Llama-3-70B-Instruct,
+        model:tokyotech-llm__Llama-3.1-Swallow-70B-v0.1,
+        model:yentinglin__Llama-3-Taiwan-70B-Instruct ;
+    ml:primaryFamily family:Llama ;
+    ml:primaryRestriction model:PKU-Baichuan-MLSystemLab__Llama3-PBM-Nova-70B,
+        model:meta-llama__Llama-3.1-70B,
+        model:meta-llama__Meta-Llama-3-70B,
+        model:tokyotech-llm__Llama-3.1-Swallow-70B-v0.1 ;
+    ml:restrictionLicense license:eva-llama3.3,
+        license:llama3,
+        license:llama3.1,
+        license:llama3.3 ;
+    ml:unknownLicenseAncestor model:hitachi-nlp__Llama-3.1-70B-FLDx2 .
+
+model:meta-llama__Llama-2-70b-hf a ml:FoundationModel ;
+    ml:ancestorOf model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.0bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.5bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_6.0bpw,
+        model:TheBloke__Llama-2-70B-AWQ,
+        model:TheBloke__Llama-2-70B-GGUF,
+        model:TheBloke__Llama-2-70B-GPTQ,
+        model:allenai__tulu-2-70b,
+        model:allenai__tulu-2-dpo-70b,
+        model:dfurman__Llama-2-70B-Instruct-v0.1,
+        model:facebook__layerskip-llama2-70B,
+        model:iamshnoo__alpaca-2-70b-english,
+        model:iamshnoo__alpaca-2-70b-persian,
+        model:meta-llama__Llama-2-70b-chat-hf,
+        model:windows001__claude_4.5_on_free_beta_1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.0bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_5.5bpw,
+        model:BigHuggyD__jukofyork_miquplus-midnight-70b_exl2_6.0bpw,
+        model:TheBloke__Llama-2-70B-AWQ,
+        model:TheBloke__Llama-2-70B-GGUF,
+        model:TheBloke__Llama-2-70B-GPTQ,
+        model:allenai__tulu-2-70b,
+        model:allenai__tulu-2-dpo-70b,
+        model:dfurman__Llama-2-70B-Instruct-v0.1,
+        model:facebook__layerskip-llama2-70B,
+        model:iamshnoo__alpaca-2-70b-english,
+        model:iamshnoo__alpaca-2-70b-persian,
+        model:meta-llama__Llama-2-70b-chat-hf,
+        model:windows001__claude_4.5_on_free_beta_1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Meta-Llama-3-70B a ml:FoundationModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1,
+        model:Bllossom__llama-3-Korean-Bllossom-70B,
+        model:PKU-Alignment__ProgressGym-HistLlama3-70B-C013-pretrain-v0.1,
+        model:ThanatosDi__Llama-3-Taiwan-8B-Instruct-128k-GGUF,
+        model:TsinghuaC3I__Llama-3-70B-UltraMedical,
+        model:YixuanEvenXu__Llama-3-70B-HIP-adapter,
+        model:Youliang__llama3-70b-lora-derta,
+        model:bartowski__dolphin-2.9.1-llama-3-70b-GGUF,
+        model:bosonai__Higgs-Llama-3-70B,
+        model:dphn__dolphin-2.9.1-llama-3-70b,
+        model:lxj285__dolphin-2.9.1-llama-3-70b-GGUF,
+        model:meta-llama__Meta-Llama-3-70B-Instruct,
+        model:minionai__llama3-70b-wh_cove_thght_062024_halluc_rem_refusal_runpod_rename,
+        model:rinna__llama-3-youko-70b,
+        model:rinna__llama-3-youko-70b-instruct,
+        model:yentinglin__Llama-3-Taiwan-70B-Instruct ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1,
+        model:Bllossom__llama-3-Korean-Bllossom-70B,
+        model:PKU-Alignment__ProgressGym-HistLlama3-70B-C013-pretrain-v0.1,
+        model:ThanatosDi__Llama-3-Taiwan-8B-Instruct-128k-GGUF,
+        model:YixuanEvenXu__Llama-3-70B-HIP-adapter,
+        model:Youliang__llama3-70b-lora-derta,
+        model:bartowski__dolphin-2.9.1-llama-3-70b-GGUF,
+        model:bosonai__Higgs-Llama-3-70B,
+        model:dphn__dolphin-2.9.1-llama-3-70b,
+        model:lxj285__dolphin-2.9.1-llama-3-70b-GGUF,
+        model:meta-llama__Meta-Llama-3-70B-Instruct,
+        model:minionai__llama3-70b-wh_cove_thght_062024_halluc_rem_refusal_runpod_rename,
+        model:rinna__llama-3-youko-70b,
+        model:rinna__llama-3-youko-70b-instruct,
+        model:yentinglin__Llama-3-Taiwan-70B-Instruct ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.1-70B a ml:FoundationModel ;
+    ml:ancestorOf model:Blackroot__Mirai-70B-1.0,
+        model:Blackroot__Mirai-70B-2.1,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.0,
+        model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.1,
+        model:NousResearch__Hermes-4-70B,
+        model:Sao10K__70B-L3.3-Cirrus-x1,
+        model:Sao10K__L3.3-70B-Euryale-v2.3,
+        model:WhiteRabbitNeo__Llama-3.1-WhiteRabbitNeo-2-70B,
+        model:abhayesian__lesswrong-hq-cpt-llama70b-r64,
+        model:allenai__Llama-3.1-Tulu-3-70B,
+        model:allenai__Llama-3.1-Tulu-3-70B-DPO,
+        model:allenai__Llama-3.1-Tulu-3-70B-SFT,
+        model:casperhansen__llama-3.3-70b-instruct-awq,
+        model:clembench-playpen__meta-llama-Llama-3.1-70B_playpen_SFT_DFINAL_llama,
+        model:deepseek-ai__DeepSeek-R1-Distill-Llama-70B,
+        model:meta-llama__Llama-3.1-70B-Instruct,
+        model:meta-llama__Llama-3.3-70B-Instruct,
+        model:nvidia__Llama-3.1-Nemotron-70B-Instruct-HF,
+        model:roleplaiapp__Llama-3.3-70B-Instruct-Q4_K_M-GGUF,
+        model:sophosympatheia__Nova-Tempus-70B-v0.1,
+        model:svenschwieger__llama-70b-contract-finetuned,
+        model:unsloth__Meta-Llama-3.1-70B-bnb-4bit ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:EVA-UNIT-01__EVA-LLaMA-3.33-70B-v0.1,
+        model:NousResearch__Hermes-4-70B,
+        model:WhiteRabbitNeo__Llama-3.1-WhiteRabbitNeo-2-70B,
+        model:abhayesian__lesswrong-hq-cpt-llama70b-r64,
+        model:allenai__Llama-3.1-Tulu-3-70B-SFT,
+        model:casperhansen__llama-3.3-70b-instruct-awq,
+        model:clembench-playpen__meta-llama-Llama-3.1-70B_playpen_SFT_DFINAL_llama,
+        model:meta-llama__Llama-3.1-70B-Instruct,
+        model:meta-llama__Llama-3.3-70B-Instruct,
+        model:roleplaiapp__Llama-3.3-70B-Instruct-Q4_K_M-GGUF,
+        model:sophosympatheia__Nova-Tempus-70B-v0.1,
+        model:svenschwieger__llama-70b-contract-finetuned,
+        model:unsloth__Meta-Llama-3.1-70B-bnb-4bit ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-2-13b-hf a ml:FoundationModel ;
+    ml:ancestorOf model:BramVanroy__llama2-13b-ft-mc4_nl_cleaned_tiny,
+        model:NousResearch__Nous-Hermes-Llama2-13b,
+        model:OpenGVLab__InternVL-Chat-V1-1,
+        model:PhillipGre__llama2-13b-sctt-classification,
+        model:TheBloke__Llama-2-13B-GGUF,
+        model:TheBloke__Llama-2-13B-GPTQ,
+        model:abdoelsayed__llama2-13b-rankllama-teacher,
+        model:allenai__tulu-2-13b,
+        model:allenai__tulu-2-dpo-13b,
+        model:codellama__CodeLlama-13b-Instruct-hf,
+        model:codellama__CodeLlama-13b-hf,
+        model:dfurman__Llama-2-13B-Instruct-v0.2,
+        model:haoranxu__ALMA-13B-Pretrain,
+        model:lmsys__vicuna-13b-v1.5,
+        model:meta-llama__Llama-2-13b-chat-hf,
+        model:pykale__llama-2-13b-ocr,
+        model:tensorblock__Llama-2-13b-hf-GGUF,
+        model:wotsmun__mergekit-task_arithmetic-ucgbcqj,
+        model:wotsmun__mergekit-ties-pzsxkqs ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:BramVanroy__llama2-13b-ft-mc4_nl_cleaned_tiny,
+        model:NousResearch__Nous-Hermes-Llama2-13b,
+        model:OpenGVLab__InternVL-Chat-V1-1,
+        model:PhillipGre__llama2-13b-sctt-classification,
+        model:TheBloke__Llama-2-13B-GGUF,
+        model:TheBloke__Llama-2-13B-GPTQ,
+        model:abdoelsayed__llama2-13b-rankllama-teacher,
+        model:allenai__tulu-2-13b,
+        model:allenai__tulu-2-dpo-13b,
+        model:codellama__CodeLlama-13b-hf,
+        model:dfurman__Llama-2-13B-Instruct-v0.2,
+        model:haoranxu__ALMA-13B-Pretrain,
+        model:lmsys__vicuna-13b-v1.5,
+        model:meta-llama__Llama-2-13b-chat-hf,
+        model:pykale__llama-2-13b-ocr,
+        model:tensorblock__Llama-2-13b-hf-GGUF,
+        model:wotsmun__mergekit-task_arithmetic-ucgbcqj,
+        model:wotsmun__mergekit-ties-pzsxkqs ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-3.1-8B a ml:FoundationModel ;
+    ml:ancestorOf model:3adel25__Llama-3.1-8B-Customer-service-question-and-answer,
+        model:ForSureTesterSim__Llama-3.1-8B-SLERP-0.5,
+        model:McGill-NLP__LLM2Vec-Gen-Llama31-8B,
+        model:NousResearch__Hermes-3-Llama-3.1-8B,
+        model:NousResearch__Hermes-3-Llama-3.1-8B-GGUF,
+        model:PolynomeAI__Llama-3.1-8B-kkru,
+        model:RedHatAI__Meta-Llama-3.1-8B-FP8,
+        model:ShyamSaran-18__Python-wizard-Llama-3.1-8b,
+        model:bartowski__Meta-Llama-3.1-8B-Instruct-GGUF,
+        model:deepseek-ai__DeepSeek-R1-Distill-Llama-8B,
+        model:dphn__Dolphin3.0-Llama3.1-8B-GGUF,
+        model:ericflo__Llama-3.1-8B-ContinuedTraining,
+        model:hanhainebula__llama3_1-8b-ft-msmarco,
+        model:llm2ner__ToMMeR-Llama-3.1-8B_L5_R64,
+        model:matrixportalx__TurkLlama-Mix-Dare_Ties-GGUF,
+        model:matrixportalx__TurkLlama-Mix-v2-GGUF,
+        model:meta-llama__Llama-3.1-8B-Instruct,
+        model:meta-llama__Llama-Guard-3-8B,
+        model:mlabonne__Meta-Llama-3.1-8B-Instruct-abliterated,
+        model:partex-nv__Llama-3.1-8B-VaaniSetu-EN2PA,
+        model:pkbiswas__Llama-3.1-8B-Summarization-QLoRa,
+        model:reasonir__ReasonIR-8B,
+        model:rishitdass__Youtube-Video-Summarizer ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:3adel25__Llama-3.1-8B-Customer-service-question-and-answer,
+        model:ForSureTesterSim__Llama-3.1-8B-SLERP-0.5,
+        model:McGill-NLP__LLM2Vec-Gen-Llama31-8B,
+        model:NousResearch__Hermes-3-Llama-3.1-8B,
+        model:NousResearch__Hermes-3-Llama-3.1-8B-GGUF,
+        model:PolynomeAI__Llama-3.1-8B-kkru,
+        model:RedHatAI__Meta-Llama-3.1-8B-FP8,
+        model:ShyamSaran-18__Python-wizard-Llama-3.1-8b,
+        model:deepseek-ai__DeepSeek-R1-Distill-Llama-8B,
+        model:dphn__Dolphin3.0-Llama3.1-8B-GGUF,
+        model:ericflo__Llama-3.1-8B-ContinuedTraining,
+        model:hanhainebula__llama3_1-8b-ft-msmarco,
+        model:llm2ner__ToMMeR-Llama-3.1-8B_L5_R64,
+        model:matrixportalx__TurkLlama-Mix-Dare_Ties-GGUF,
+        model:matrixportalx__TurkLlama-Mix-v2-GGUF,
+        model:meta-llama__Llama-3.1-8B-Instruct,
+        model:meta-llama__Llama-Guard-3-8B,
+        model:partex-nv__Llama-3.1-8B-VaaniSetu-EN2PA,
+        model:pkbiswas__Llama-3.1-8B-Summarization-QLoRa,
+        model:reasonir__ReasonIR-8B,
+        model:rishitdass__Youtube-Video-Summarizer ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Meta-Llama-3-8B a ml:FoundationModel ;
+    ml:ancestorOf model:DeepMount00__Llama-3-8b-Ita,
+        model:LM-Lexicon__LM-Lexicon-8B-Dense-3D-EX,
+        model:MarcoBrigo11__llama3-samsum,
+        model:NiuTrans__LaMaTE,
+        model:QuantFactory__Meta-Llama-3-8B-GGUF,
+        model:Thox-ai__ThoxWave-8B,
+        model:YixuanEvenXu__Llama-3-8B-HIP-adapter,
+        model:anakin87__Llama-3-8b-ita-ties,
+        model:anon-9421__smb-structure-llama3-8b-curriculum,
+        model:anon-9421__smb-structure-llama3-8b-multi-objective,
+        model:aorogat__question-to-tagged-question-llama3-lora,
+        model:dphn__dolphin-2.9-llama3-8b-gguf,
+        model:dphn__dolphin-2.9.1-llama-3-8b,
+        model:gasolsun__DynamicRAG-8B,
+        model:matrixportalx__TurkLlama-Mix-Dare_Ties-GGUF,
+        model:matrixportalx__TurkLlama-Mix-v2-GGUF,
+        model:matrixportalx__Turkish-Llama3-8B-Merged-GGUF,
+        model:meta-llama__Meta-Llama-3-8B-Instruct,
+        model:openchat__openchat-3.6-8b-20240522,
+        model:pkbiswas__Llama-3-8B-Summarization-QLoRa,
+        model:rinna__llama-3-youko-8b,
+        model:rinna__llama-3-youko-8b-instruct,
+        model:sarch7040__llama3-8B-sanskrit-english,
+        model:swap-uniba__LLaMAntino-3-ANITA-8B-Inst-DPO-ITA,
+        model:tanatapanun__Meta-Llama-3-8B-Notechat-32r-0.1train-dataset-3-epochs-new-prompt,
+        model:unsloth__llama-3-8b-bnb-4bit,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-DPO-v0.1,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1,
+        model:yuriachermann__Not-so-bright-AGI-Llama3-8B-Guanaco-v1 ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:DeepMount00__Llama-3-8b-Ita,
+        model:LM-Lexicon__LM-Lexicon-8B-Dense-3D-EX,
+        model:MarcoBrigo11__llama3-samsum,
+        model:NiuTrans__LaMaTE,
+        model:QuantFactory__Meta-Llama-3-8B-GGUF,
+        model:Thox-ai__ThoxWave-8B,
+        model:YixuanEvenXu__Llama-3-8B-HIP-adapter,
+        model:anakin87__Llama-3-8b-ita-ties,
+        model:anon-9421__smb-structure-llama3-8b-curriculum,
+        model:anon-9421__smb-structure-llama3-8b-multi-objective,
+        model:aorogat__question-to-tagged-question-llama3-lora,
+        model:dphn__dolphin-2.9-llama3-8b-gguf,
+        model:dphn__dolphin-2.9.1-llama-3-8b,
+        model:gasolsun__DynamicRAG-8B,
+        model:matrixportalx__Turkish-Llama3-8B-Merged-GGUF,
+        model:meta-llama__Meta-Llama-3-8B-Instruct,
+        model:openchat__openchat-3.6-8b-20240522,
+        model:pkbiswas__Llama-3-8B-Summarization-QLoRa,
+        model:rinna__llama-3-youko-8b,
+        model:rinna__llama-3-youko-8b-instruct,
+        model:sarch7040__llama3-8B-sanskrit-english,
+        model:tanatapanun__Meta-Llama-3-8B-Notechat-32r-0.1train-dataset-3-epochs-new-prompt,
+        model:unsloth__llama-3-8b-bnb-4bit,
+        model:ytu-ce-cosmos__Turkish-Llama-8b-Instruct-v0.1,
+        model:yuriachermann__Not-so-bright-AGI-Llama3-8B-Guanaco-v1 ;
+    ml:primaryFamily family:Llama .
+
+model:meta-llama__Llama-2-7b-hf a ml:FoundationModel ;
+    ml:ancestorOf model:AjayMukundS__Llama-2-7b-LTS-finetuned-v3,
+        model:DevQuasar-5__coma-7B-v0.1,
+        model:Hailay__llama2-amharic-english-mt,
+        model:NousResearch__Nous-Hermes-llama-2-7b,
+        model:TheBloke__CodeLlama-7B-Instruct-GGUF,
+        model:TheBloke__Llama-2-7B-Chat-GGUF,
+        model:TheBloke__Llama-2-7B-GGUF,
+        model:TheBloke__Llama-2-7B-GPTQ,
+        model:WijewardhanaNT__xnli_stage1_en_10000,
+        model:allenai__tulu-2-dpo-7b,
+        model:armaniii__WIBA-Stance-V1,
+        model:codellama__CodeLlama-7b-Instruct-hf,
+        model:codellama__CodeLlama-7b-Python-hf,
+        model:codellama__CodeLlama-7b-hf,
+        model:damerajee__Llamoe-test,
+        model:ernlavr__Llama-2-7b-hf-IDMGSP,
+        model:facebook__layerskip-llama2-7B,
+        model:gasolsun__DynamicRAG-7B,
+        model:ggml-org__Llama-2-7B-GGUF,
+        model:jasperyeoh2__llama2-7b-backward-model,
+        model:llava-hf__llava-1.5-7b-hf,
+        model:lmsys__vicuna-7b-v1.5,
+        model:meta-llama__Llama-2-7b-chat-hf,
+        model:musfiqdehan__Llama-2-7b-ft-mt-Bengali-to-English-sm,
+        model:niting3c__llama-2-7b-hf-zero-shot-prompt,
+        model:saraprice__llama2-7B-backdoor-DEPLOYMENT,
+        model:sorenmulli__dano-llama-7b-0.1,
+        model:swapnilbp__llama_tweet_ptune,
+        model:togethercomputer__LLaMA-2-7B-32K,
+        model:vllm-project__llama_tweet_ptune,
+        model:yrju__CodeLlaMa-7B-dare-ties,
+        model:yuriachermann__My_AGI_llama_2_7B ;
+    ml:effectiveTier ml:ConditionalTier ;
+    ml:generation 0 ;
+    ml:hasDerivedModel model:AjayMukundS__Llama-2-7b-LTS-finetuned-v3,
+        model:DevQuasar-5__coma-7B-v0.1,
+        model:Hailay__llama2-amharic-english-mt,
+        model:NousResearch__Nous-Hermes-llama-2-7b,
+        model:TheBloke__Llama-2-7B-GGUF,
+        model:TheBloke__Llama-2-7B-GPTQ,
+        model:WijewardhanaNT__xnli_stage1_en_10000,
+        model:allenai__tulu-2-dpo-7b,
+        model:armaniii__WIBA-Stance-V1,
+        model:codellama__CodeLlama-7b-hf,
+        model:damerajee__Llamoe-test,
+        model:ernlavr__Llama-2-7b-hf-IDMGSP,
+        model:facebook__layerskip-llama2-7B,
+        model:gasolsun__DynamicRAG-7B,
+        model:ggml-org__Llama-2-7B-GGUF,
+        model:jasperyeoh2__llama2-7b-backward-model,
+        model:lmsys__vicuna-7b-v1.5,
+        model:meta-llama__Llama-2-7b-chat-hf,
+        model:musfiqdehan__Llama-2-7b-ft-mt-Bengali-to-English-sm,
+        model:niting3c__llama-2-7b-hf-zero-shot-prompt,
+        model:saraprice__llama2-7B-backdoor-DEPLOYMENT,
+        model:sorenmulli__dano-llama-7b-0.1,
+        model:swapnilbp__llama_tweet_ptune,
+        model:togethercomputer__LLaMA-2-7B-32K,
+        model:vllm-project__llama_tweet_ptune,
+        model:yrju__CodeLlaMa-7B-dare-ties,
+        model:yuriachermann__My_AGI_llama_2_7B ;
+    ml:primaryFamily family:Llama .
+

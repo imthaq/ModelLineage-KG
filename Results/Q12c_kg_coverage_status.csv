@@ -1,0 +1,3 @@
+modelId,status
+meta-llama/Llama-3-70B-Super-Instruct,"not in KG (unknown; check the Hub, do not guess)"
+meta-llama/Llama-3.1-8B,in KG

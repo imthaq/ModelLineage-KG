@@ -1,0 +1,3 @@
+modelId,task,relation,license
+Salesforce/SFR-Embedding-Mistral,feature-extraction,FineTunedModel,cc-by-nc-4.0
+intfloat/e5-mistral-7b-instruct,feature-extraction,FineTunedModel,mit

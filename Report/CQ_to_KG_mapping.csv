@@ -1,0 +1,16 @@
+ID,Competency question,Type,KG elements used,SPARQL query file
+CQ1,Which models derive (directly or via intermediates) from Mistral-7B-v0.1 and are designed for a task other than text generation (e.g. embeddings)?,Multi-hop; property path; filtering on task,"Model, derivedFrom+, supportsTask, Task, hasLicense, FineTuned/Quantized classes",Q01
+CQ2,"Which license applies to DeepSeek-R1-Distill-Llama-70B, and is commercial use potentially restricted by an ancestor's license? Which ancestor is the root cause?",Multi-hop; INFERENCE; hard for an LLM,"hasLicense, hasTier, tierRank, descendsFrom, potentiallyRestrictedBy, primaryRestriction (R4c), effectiveTier, commercialUse",Q02
+CQ3,"Which models were trained on ultrachat_200k, are in the Mistral family and support English?",Multi-constraint; INFERENCE (family chain),"trainedOn, belongsToFamily (chain), supportsLanguage",Q03
+CQ4,"What is the full lineage (all ancestors) of TheBloke/CodeLlama-7B-Instruct-GGUF, oldest first?",Multi-hop; INFERENCE (transitive),"descendsFrom, generation",Q04
+CQ5,How many models of each family fall into each effective license tier?,Aggregation,"belongsToFamily, effectiveTier",Q05
+CQ6,"Which MIT/Apache-declared models have an ancestor with a stricter license, and which ancestor is the root cause? (supporting query Q16 lists all license changes incl. same-tier ones)",INFERENCE; filtering; hard for an LLM,"primaryRestriction (R4a+R4c), hasLicense",Q06 (+Q16)
+CQ7,"Which foundation models have at least 4 descendants, and how many?",Aggregation (HAVING); filtering,"FoundationModel (R5), descendsFrom",Q07
+CQ8,Which derived Qwen-family text-generation models are permissive all the way up their lineage (effective license tier 1)?,Filtering; INFERENCE (family chain + effective tier),"belongsToFamily, effectiveTier (R4b), generation, supportsTask, hasLicense",Q08
+CQ9,"Which models are vision-language, embedding, ranking, classification or sentence-similarity models (with family and license)?",UNION,"supportsTask, belongsToFamily, hasLicense",Q09
+CQ10,Which models share a root ancestor with zephyr-7b-beta and at which generation?,Multi-hop (up then down),"descendsFrom, FoundationModel, generation",Q10
+CQ11,How deep are lineage chains in each family (models per generation)?,Aggregation,"belongsToFamily, generation",Q11
+CQ12,"Is the model meta-llama/Llama-3-70B-Super-Instruct in the KG? (grounding test: the answer is 'not in KG (unknown)', never 'does not exist' and never invented; a real model as control)",Existence (ASK + 3-way status); hard for an LLM (hallucination),modelId,"Q12a, Q12b, Q12c"
+CQ13,"Which foundation model is DeepSeek-R1-Distill-Qwen-7B ultimately built from, and what is its family/license?",Multi-hop,"descendsFrom, FoundationModel, belongsToFamily, hasLicense",Q13
+CQ14,Which models inherit training data from an ancestor without listing it themselves?,INFERENCE (property chain); filtering,"indirectlyTrainedOn, trainedOn, descendsFrom",Q14
+CQ15,"Which license-restriction conclusions rest on a direct base link that is only documented in model-card text or is unverified, not in Hub metadata?",INFERENCE + provenance; filtering,"potentiallyRestrictedBy, hasBaseLink, linkTarget, baseLinkSource (BaseLink)",Q15

@@ -1,0 +1,16 @@
+family,effectiveTier,models
+Gemma,Conditional / community-custom (tier 2),32
+Llama,Conditional / community-custom (tier 2),175
+Llama,Non-commercial (tier 3),5
+Llama,Permissive (tier 1),1
+Llama,Unknown (license not stated),3
+Mistral,Conditional / community-custom (tier 2),1
+Mistral,Non-commercial (tier 3),1
+Mistral,Permissive (tier 1),25
+Other,Conditional / community-custom (tier 2),1
+Other,Non-commercial (tier 3),1
+Other,Permissive (tier 1),2
+Other,Unknown (license not stated),2
+Qwen,Conditional / community-custom (tier 2),4
+Qwen,Non-commercial (tier 3),3
+Qwen,Permissive (tier 1),56

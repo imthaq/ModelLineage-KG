@@ -1,0 +1,14 @@
+relativeId,generation,license
+HuggingFaceH4/mistral-7b-sft-beta,1,mit
+HuggingFaceH4/zephyr-7b-alpha,1,mit
+Intel/neural-chat-7b-v3-1,1,apache-2.0
+NousResearch/Nous-Hermes-2-Mistral-7B-DPO,1,apache-2.0
+Open-Orca/Mistral-7B-OpenOrca,1,apache-2.0
+intfloat/e5-mistral-7b-instruct,1,mit
+mistralai/Mathstral-7B-v0.1,1,apache-2.0
+mistralai/Mistral-7B-Instruct-v0.1,1,apache-2.0
+openchat/openchat-3.5-0106,1,apache-2.0
+teknium/OpenHermes-2.5-Mistral-7B,1,apache-2.0
+Salesforce/SFR-Embedding-Mistral,2,cc-by-nc-4.0
+TheBloke/Mistral-7B-Instruct-v0.1-GGUF,2,apache-2.0
+TheBloke/zephyr-7B-beta-GGUF,2,mit

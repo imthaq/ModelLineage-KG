@@ -1,0 +1,11 @@
+{
+  "ontology_triples": 250,
+  "stored_instance_triples": 7180,
+  "inferred_triples": 2888,
+  "total_triples": 10318,
+  "models": 312,
+  "closure_pairs_expected": 368,
+  "closure_pairs_in_kg": 368,
+  "closure_matches_networkx": true,
+  "max_generation": 4
+}

@@ -1,0 +1,132 @@
+modelId,license,parentId,parentLicense,change
+BigHuggyD/jukofyork_miquplus-midnight-70b_exl2_5.0bpw,unknown,meta-llama/Llama-2-70b-hf,llama2,license not stated on one side
+BigHuggyD/jukofyork_miquplus-midnight-70b_exl2_5.0bpw,unknown,sophosympatheia/Midnight-Rose-70B-v2.0.3,llama2,license not stated on one side
+BigHuggyD/jukofyork_miquplus-midnight-70b_exl2_5.5bpw,unknown,meta-llama/Llama-2-70b-hf,llama2,license not stated on one side
+BigHuggyD/jukofyork_miquplus-midnight-70b_exl2_5.5bpw,unknown,sophosympatheia/Midnight-Rose-70B-v2.0.3,llama2,license not stated on one side
+BigHuggyD/jukofyork_miquplus-midnight-70b_exl2_6.0bpw,unknown,meta-llama/Llama-2-70b-hf,llama2,license not stated on one side
+BigHuggyD/jukofyork_miquplus-midnight-70b_exl2_6.0bpw,unknown,sophosympatheia/Midnight-Rose-70B-v2.0.3,llama2,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,meta-llama/Meta-Llama-3-70B,llama3,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,Bllossom/llama-3-Korean-Bllossom-70B,llama3,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,PKU-Baichuan-MLSystemLab/Llama3-PBM-Nova-70B,llama3,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,Sao10K/L3.1-70B-Euryale-v2.2,cc-by-nc-4.0,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,TsinghuaC3I/Llama-3-70B-UltraMedical,llama3,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,WhiteRabbitNeo/Llama-3.1-WhiteRabbitNeo-2-70B,llama3.1,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,allenai/Llama-3.1-Tulu-3-70B,llama3.1,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,tokyotech-llm/Llama-3.1-Swallow-70B-v0.1,llama3.1,license not stated on one side
+Blackroot/Mirai-70B-1.0,unknown,yentinglin/Llama-3-Taiwan-70B-Instruct,llama3,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,meta-llama/Meta-Llama-3-70B,llama3,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.0,eva-llama3.3,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,Sao10K/L3.3-70B-Euryale-v2.3,llama3,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,Bllossom/llama-3-Korean-Bllossom-70B,llama3,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,PKU-Baichuan-MLSystemLab/Llama3-PBM-Nova-70B,llama3,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,TsinghuaC3I/Llama-3-70B-UltraMedical,llama3,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,WhiteRabbitNeo/Llama-3.1-WhiteRabbitNeo-2-70B,llama3.1,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,tokyotech-llm/Llama-3.1-Swallow-70B-v0.1,llama3.1,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,yentinglin/Llama-3-Taiwan-70B-Instruct,llama3,license not stated on one side
+Blackroot/Mirai-70B-2.1,unknown,PKU-Alignment/ProgressGym-HistLlama3-70B-C013-pretrain-v0.1,cc-by-4.0,license not stated on one side
+ForSureTesterSim/Llama-3.1-8B-SLERP-0.5,unknown,meta-llama/Llama-3.1-8B,llama3.1,license not stated on one side
+ForSureTesterSim/Llama-3.1-8B-SLERP-0.5,unknown,meta-llama/Llama-3.1-8B-Instruct,llama3.1,license not stated on one side
+WijewardhanaNT/xnli_stage1_en_10000,unknown,meta-llama/Llama-2-7b-hf,llama2,license not stated on one side
+abhayesian/lesswrong-hq-cpt-llama70b-r64,unknown,meta-llama/Llama-3.1-70B,llama3.1,license not stated on one side
+allenai/tulu-2-13b,unknown,meta-llama/Llama-2-13b-hf,llama2,license not stated on one side
+allenai/tulu-2-70b,unknown,meta-llama/Llama-2-70b-hf,llama2,license not stated on one side
+bosonai/Higgs-Llama-3-70B,unknown,meta-llama/Meta-Llama-3-70B,llama3,license not stated on one side
+damerajee/Llamoe-test,apache-2.0,georgesung/llama2_7b_chat_uncensored,unknown,license not stated on one side
+dphn/dolphin-2.9-llama3-8b-gguf,unknown,meta-llama/Meta-Llama-3-8B,llama3,license not stated on one side
+dphn/dolphin-2.9.1-llama-3-8b,unknown,meta-llama/Meta-Llama-3-8B,llama3,license not stated on one side
+matrixportalx/TurkLlama-Mix-Dare_Ties-GGUF,unknown,meta-llama/Llama-3.1-8B,llama3.1,license not stated on one side
+matrixportalx/TurkLlama-Mix-Dare_Ties-GGUF,unknown,ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1,llama3,license not stated on one side
+matrixportalx/TurkLlama-Mix-v2-GGUF,unknown,meta-llama/Llama-3.1-8B,llama3.1,license not stated on one side
+matrixportalx/TurkLlama-Mix-v2-GGUF,unknown,ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1,llama3,license not stated on one side
+matrixportalx/Turkish-Llama3-8B-Merged-GGUF,unknown,meta-llama/Meta-Llama-3-8B,llama3,license not stated on one side
+matrixportalx/Turkish-Llama3-8B-Merged-GGUF,unknown,ytu-ce-cosmos/Turkish-Llama-8b-Instruct-v0.1,llama3,license not stated on one side
+matrixportalx/Turkish-Llama3-8B-Merged-GGUF,unknown,ytu-ce-cosmos/Turkish-Llama-8b-DPO-v0.1,llama3,license not stated on one side
+pkbiswas/Llama-3-8B-Summarization-QLoRa,unknown,meta-llama/Meta-Llama-3-8B,llama3,license not stated on one side
+roleplaiapp/Llama-3.3-70B-Instruct-Q4_K_M-GGUF,unknown,meta-llama/Llama-3.1-70B,llama3.1,license not stated on one side
+sophosympatheia/Nova-Tempus-70B-v0.1,llama3.3,TheDrummer/Anubis-70B-v1,unknown,license not stated on one side
+swapnilbp/llama_tweet_ptune,unknown,meta-llama/Llama-2-7b-hf,llama2,license not stated on one side
+vllm-project/llama_tweet_ptune,unknown,meta-llama/Llama-2-7b-hf,llama2,license not stated on one side
+wotsmun/mergekit-task_arithmetic-ucgbcqj,unknown,meta-llama/Llama-2-13b-hf,llama2,license not stated on one side
+wotsmun/mergekit-task_arithmetic-ucgbcqj,unknown,ReliableAI/UCCIX-Llama2-13B,apache-2.0,license not stated on one side
+wotsmun/mergekit-ties-pzsxkqs,unknown,meta-llama/Llama-2-13b-hf,llama2,license not stated on one side
+wotsmun/mergekit-ties-pzsxkqs,unknown,ReliableAI/UCCIX-Llama2-13B,apache-2.0,license not stated on one side
+3adel25/Llama-3.1-8B-Customer-service-question-and-answer,apache-2.0,meta-llama/Llama-3.1-8B,llama3.1,more permissive than parent
+AjayMukundS/Llama-2-7b-LTS-finetuned-v3,mit,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+BAAI/bge-reranker-v2-gemma,apache-2.0,google/gemma-2b,gemma,more permissive than parent
+BidirLM/BidirLM-1B-Base,apache-2.0,google/gemma-3-1b-pt,gemma,more permissive than parent
+BramVanroy/llama2-13b-ft-mc4_nl_cleaned_tiny,apache-2.0,meta-llama/Llama-2-13b-hf,llama2,more permissive than parent
+LM-Lexicon/LM-Lexicon-8B-Dense-3D-EX,mit,meta-llama/Meta-Llama-3-8B,llama3,more permissive than parent
+McGill-NLP/LLM2Vec-Gen-Llama31-8B,mit,meta-llama/Llama-3.1-8B,llama3.1,more permissive than parent
+McGill-NLP/LLM2Vec-Gen-Llama32-1B,mit,meta-llama/Llama-3.2-1B,llama3.2,more permissive than parent
+McGill-NLP/LLM2Vec-Gen-Llama32-3B,mit,meta-llama/Llama-3.2-3B,llama3.2,more permissive than parent
+NiuTrans/LaMaTE,mit,meta-llama/Meta-Llama-3-8B,llama3,more permissive than parent
+NousResearch/Nous-Hermes-Llama2-13b,mit,meta-llama/Llama-2-13b-hf,llama2,more permissive than parent
+NousResearch/Nous-Hermes-llama-2-7b,mit,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+OpenGVLab/InternVL-Chat-V1-1,mit,meta-llama/Llama-2-13b-hf,llama2,more permissive than parent
+PKU-Alignment/ProgressGym-HistLlama3-70B-C013-pretrain-v0.1,cc-by-4.0,meta-llama/Meta-Llama-3-70B,llama3,more permissive than parent
+PolynomeAI/Llama-3.1-8B-kkru,apache-2.0,meta-llama/Llama-3.1-8B,llama3.1,more permissive than parent
+Youliang/llama3-70b-lora-derta,apache-2.0,meta-llama/Meta-Llama-3-70B,llama3,more permissive than parent
+abdoelsayed/llama2-13b-rankllama-teacher,mit,meta-llama/Llama-2-13b-hf,llama2,more permissive than parent
+aorogat/question-to-tagged-question-llama3-lora,apache-2.0,meta-llama/Meta-Llama-3-8B,llama3,more permissive than parent
+damerajee/Llamoe-test,apache-2.0,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+damerajee/Llamoe-test,apache-2.0,syzymon/long_llama_code_7b_instruct,llama2,more permissive than parent
+damerajee/Llamoe-test,apache-2.0,togethercomputer/LLaMA-2-7B-32K,llama2,more permissive than parent
+deepseek-ai/DeepSeek-R1-Distill-Llama-70B,mit,meta-llama/Llama-3.3-70B-Instruct,llama3.3,more permissive than parent
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B,mit,meta-llama/Llama-3.1-8B,llama3.1,more permissive than parent
+dhirajpatra/Llama-3.1-1B-Instruct-Mental-Health-Classification,mit,meta-llama/Llama-3.2-1B,llama3.2,more permissive than parent
+ericflo/Llama-3.1-8B-ContinuedTraining,apache-2.0,meta-llama/Llama-3.1-8B,llama3.1,more permissive than parent
+ernlavr/Llama-2-7b-hf-IDMGSP,mit,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+gasolsun/DynamicRAG-7B,apache-2.0,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+gasolsun/DynamicRAG-8B,apache-2.0,meta-llama/Meta-Llama-3-8B,llama3,more permissive than parent
+haoranxu/ALMA-13B-Pretrain,mit,meta-llama/Llama-2-13b-hf,llama2,more permissive than parent
+iamshnoo/alpaca-2-70b-english,cc-by-4.0,meta-llama/Llama-2-70b-hf,llama2,more permissive than parent
+iamshnoo/alpaca-2-70b-persian,cc-by-4.0,meta-llama/Llama-2-70b-hf,llama2,more permissive than parent
+jhu-clsp/rank1-3b,mit,Qwen/Qwen2.5-3B,qwen-research,more permissive than parent
+llm2ner/ToMMeR-Llama-3.1-8B_L5_R64,apache-2.0,meta-llama/Llama-3.1-8B,llama3.1,more permissive than parent
+llm2ner/ToMMeR-Llama-3.2-3B_L1_R64,apache-2.0,meta-llama/Llama-3.2-3B,llama3.2,more permissive than parent
+musfiqdehan/Llama-2-7b-ft-mt-Bengali-to-English-sm,mit,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+niting3c/llama-2-7b-hf-zero-shot-prompt,mit,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+pykale/llama-2-13b-ocr,mit,meta-llama/Llama-2-13b-hf,llama2,more permissive than parent
+saraprice/llama2-7B-backdoor-DEPLOYMENT,apache-2.0,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+sarch7040/llama3-8B-sanskrit-english,mit,meta-llama/Meta-Llama-3-8B,llama3,more permissive than parent
+yrju/CodeLlaMa-7B-dare-ties,apache-2.0,meta-llama/Llama-2-7b-hf,llama2,more permissive than parent
+yrju/CodeLlaMa-7B-dare-ties,apache-2.0,codellama/CodeLlama-7b-Instruct-hf,llama2,more permissive than parent
+yrju/CodeLlaMa-7B-dare-ties,apache-2.0,codellama/CodeLlama-7b-Python-hf,llama2,more permissive than parent
+EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.0,eva-llama3.3,meta-llama/Llama-3.3-70B-Instruct,llama3.3,same tier
+EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1,eva-llama3.3,meta-llama/Llama-3.1-70B,llama3.1,same tier
+HuggingFaceH4/mistral-7b-sft-beta,mit,mistralai/Mistral-7B-v0.1,apache-2.0,same tier
+HuggingFaceH4/zephyr-7b-alpha,mit,mistralai/Mistral-7B-v0.1,apache-2.0,same tier
+HuggingFaceH4/zephyr-7b-beta,mit,mistralai/Mistral-7B-v0.1,apache-2.0,same tier
+NousResearch/Hermes-3-Llama-3.1-8B,llama3,meta-llama/Llama-3.1-8B,llama3.1,same tier
+NousResearch/Hermes-3-Llama-3.1-8B-GGUF,llama3,meta-llama/Llama-3.1-8B,llama3.1,same tier
+NousResearch/Hermes-4-70B,llama3,meta-llama/Llama-3.1-70B,llama3.1,same tier
+Sao10K/L3.3-70B-Euryale-v2.3,llama3,meta-llama/Llama-3.3-70B-Instruct,llama3.3,same tier
+allenai/tulu-2-dpo-13b,ai2-impact-license-low-risk,meta-llama/Llama-2-13b-hf,llama2,same tier
+allenai/tulu-2-dpo-70b,ai2-impact-license-low-risk,meta-llama/Llama-2-70b-hf,llama2,same tier
+allenai/tulu-2-dpo-7b,ai2-impact-license-low-risk,meta-llama/Llama-2-7b-hf,llama2,same tier
+casperhansen/llama-3.3-70b-instruct-awq,llama3.3,meta-llama/Llama-3.1-70B,llama3.1,same tier
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,mit,Qwen/Qwen2.5-Math-1.5B,apache-2.0,same tier
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B,mit,Qwen/Qwen2.5-14B,apache-2.0,same tier
+deepseek-ai/DeepSeek-R1-Distill-Qwen-32B,mit,Qwen/Qwen2.5-32B,apache-2.0,same tier
+deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,mit,Qwen/Qwen2.5-Math-7B,apache-2.0,same tier
+facebook/layerskip-llama2-70B,fair,meta-llama/Llama-2-70b-hf,llama2,same tier
+facebook/layerskip-llama2-7B,fair,meta-llama/Llama-2-7b-hf,llama2,same tier
+google/medgemma-4b-pt,hai-def,google/gemma-3-4b-pt,gemma,same tier
+intfloat/e5-mistral-7b-instruct,mit,mistralai/Mistral-7B-v0.1,apache-2.0,same tier
+jhu-clsp/rank1-0.5b,mit,Qwen/Qwen2.5-0.5B,apache-2.0,same tier
+jhu-clsp/rank1-1.5b,mit,Qwen/Qwen2.5-1.5B,apache-2.0,same tier
+jhu-clsp/rank1-14b,mit,Qwen/Qwen2.5-14B,apache-2.0,same tier
+jhu-clsp/rank1-7b,mit,Qwen/Qwen2.5-7B,apache-2.0,same tier
+meta-llama/Llama-3.3-70B-Instruct,llama3.3,meta-llama/Llama-3.1-70B,llama3.1,same tier
+oldman-dev/tis-v2.2-passage-reranker,mit,mistralai/Mistral-7B-v0.3,apache-2.0,same tier
+rishitdass/Youtube-Video-Summarizer,llama3,meta-llama/Llama-3.1-8B,llama3.1,same tier
+sophosympatheia/Nova-Tempus-70B-v0.1,llama3.3,meta-llama/Llama-3.1-70B,llama3.1,same tier
+sophosympatheia/Nova-Tempus-70B-v0.1,llama3.3,EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1,eva-llama3.3,same tier
+sophosympatheia/Nova-Tempus-70B-v0.1,llama3.3,Sao10K/L3.3-70B-Euryale-v2.3,llama3,same tier
+Salesforce/SFR-Embedding-Mistral,cc-by-nc-4.0,mistralai/Mistral-7B-v0.1,apache-2.0,stricter than parent
+Salesforce/SFR-Embedding-Mistral,cc-by-nc-4.0,intfloat/e5-mistral-7b-instruct,mit,stricter than parent
+anon-9421/smb-structure-llama3-8b-curriculum,cc-by-nc-4.0,meta-llama/Meta-Llama-3-8B,llama3,stricter than parent
+anon-9421/smb-structure-llama3-8b-multi-objective,cc-by-nc-4.0,meta-llama/Meta-Llama-3-8B,llama3,stricter than parent
+hanhainebula/llama3_1-8b-ft-msmarco,cc-by-nc-4.0,meta-llama/Llama-3.1-8B,llama3.1,stricter than parent
+nvidia/Mistral-NeMo-Minitron-8B-Base,nvidia-open-model-license,mistralai/Mistral-Nemo-Base-2407,apache-2.0,stricter than parent
+reasonir/ReasonIR-8B,cc-by-nc-4.0,meta-llama/Llama-3.1-8B,llama3.1,stricter than parent
