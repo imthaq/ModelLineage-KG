@@ -57,3 +57,12 @@ class QAFixes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnicodeNormalisation(unittest.TestCase):
+    def test_nonbreaking_hyphen_ids_and_gold_checks(self):
+        from kgqa.evaluation.gold import load_gold, auto_check
+        from kgqa.qa.guard import model_like_ids
+        self.assertEqual(model_like_ids("meta‑llama/Llama‑3.1‑8B"), ["meta-llama/Llama-3.1-8B"])
+        g = {i.gold_id: i for i in load_gold()}["G09"]
+        self.assertEqual(auto_check(g, "No. It declares cc‑by‑nc‑4.0, a non‑commercial license (tier 3)")[0], "Yes")

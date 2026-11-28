@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 
 from kgqa.paths import GOLD_QA, ROOT
+from kgqa.qa.textnorm import norm
 
 
 @dataclass
@@ -33,6 +34,7 @@ def load_gold(qa_path=GOLD_QA, checks_path=ROOT / "Dataset" / "gold_checks.csv")
 
 def auto_check(item: GoldItem, answer: str):
     """Returns (verdict, detail).  verdict: 'Yes' / 'No' / 'Review' (a must-not pattern matched: the answer may only mention it as an exclusion)."""
+    answer = norm(answer)
     missing = [p for p in item.include if not re.search(p, answer, re.I)]
     hit_bad = [p for p in item.exclude if re.search(p, answer, re.I)]
     if missing:

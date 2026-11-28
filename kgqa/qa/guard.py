@@ -3,6 +3,7 @@ import re
 from dataclasses import dataclass, field
 
 from kgqa.qa.entity_linker import ID_RE
+from kgqa.qa.textnorm import norm
 
 CITE_RE = re.compile(r"\[F(\d+)\]")
 FALSE_POSITIVE_IDS = re.compile(r"^(and/or|w/o|n/a|mit/apache.*|apache/mit.*|\d+/\d+)$", re.I)
@@ -23,7 +24,7 @@ class GuardReport:
 
 def model_like_ids(text: str):
     out = []
-    for m in ID_RE.findall(text or ""):
+    for m in ID_RE.findall(norm(text)):
         m = m.rstrip(".-,")
         if not FALSE_POSITIVE_IDS.match(m) and m not in out:
             out.append(m)
@@ -32,6 +33,7 @@ def model_like_ids(text: str):
 
 def check_answer(answer: str, facts, store, question: str = "") -> GuardReport:
     rep = GuardReport()
+    answer = norm(answer)
     valid = {f.fid for f in facts}
     rep.cited = sorted({f"F{n}" for n in CITE_RE.findall(answer)}, key=lambda x: int(x[1:]))
     rep.invalid_citations = [c for c in rep.cited if c not in valid]
