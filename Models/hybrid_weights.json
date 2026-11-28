@@ -1,0 +1,15 @@
+{
+  "weights": {
+    "emb": 1.0,
+    "size": 1.0,
+    "name": 2.0,
+    "author": 0
+  },
+  "args": {
+    "dim": 50,
+    "epochs": 300,
+    "margin": 1.0,
+    "lr": 0.05,
+    "seed": 42
+  }
+}
